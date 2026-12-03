@@ -221,9 +221,9 @@ export default function Home() {
               arrive together the gallery follows 250ms behind. */}
           <div className="min-w-0" data-reveal-group style={rvGroup(250)}>
             {/* Figma 1173:80879 — the section title as every other
-                section's label, the intro 20px Bold on the right, its right
-                edge on the panel's. Phones keep their 18px heading over
-                14/22 copy (see .lib-title in globals.css). */}
+                section's label, the intro 20px Bold underneath it. Phones
+                keep their 18px heading over 14/22 copy (see .lib-title in
+                globals.css). */}
             {/* Motion: the title is section furniture like every other
                 section's; the intro fades in (500ms, quiet) and the library
                 panel softly appears like every card (see ReferenceLibrary). */}

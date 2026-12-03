@@ -622,8 +622,9 @@ html[data-hero="6"] .hero-edition[data-edition="6"] {
 
 /* ---------- Reference library (page.tsx + ReferenceLibrary.tsx) ----------
    Figma 1173:80879 (Portfolio-2026): the section title is every section's
-   16px label (.t-section-title, beside the rail's first circle), and the
-   intro sits on the right, 20px Bold, its right edge on the panel's. */
+   16px label (.t-section-title, beside the rail's first circle), with the
+   intro 20px Bold underneath it (moved from the right on request,
+   2026-12-03). */
 .lib-head {
   display: flex;
   flex-direction: column;
@@ -641,10 +642,7 @@ html[data-hero="6"] .hero-edition[data-edition="6"] {
 
 @media (min-width: 1024px) {
   .lib-head {
-    flex-direction: row;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 30px;
+    gap: 0.75rem;
   }
 
   .lib-head .t-section-title {
