@@ -1610,31 +1610,6 @@ html[data-hero="6"] .hero-edition[data-edition="6"] {
   }
 }
 
-/* Homepage paper grain (on request, 2026-12-03). The page-wide sheet below
-   soft-lights at 0.5, which on the light papers moves a pixel by less than
-   one level — it never showed there. This grain sits UNDER the content, in
-   the paper itself: a seamless 256px tile of mid-grey noise (mean 0.5,
-   public/paper-grain.webp) overlaid on each paper fill — the band fills, the
-   footer, the hero's paper editions and the phone hero. Overlay with a
-   mid-grey-centred tile is mean-neutral on light paper (it lightens and
-   darkens by the same amount), so the fills keep their exact colours; on
-   the white gaps it does nothing at all. Type, photos and mockups sit above
-   it and stay clean. The element needs to be positioned; .paper-grain
-   isolates it so the grain blends only with its own fill. */
-.paper-grain {
-  isolation: isolate;
-}
-
-.paper-grain::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: url("/paper-grain.webp") 0 0 / 256px 256px repeat;
-  mix-blend-mode: overlay;
-}
-
 /* Paper grain — the exact 500×500 Figma noise, tiled and laid ON TOP of the
    content with soft-light @ 0.5, so every element reads as printed onto the
    same sheet of paper. The trick is that the grain has to RIDE with whatever

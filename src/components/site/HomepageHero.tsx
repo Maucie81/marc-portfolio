@@ -4,7 +4,6 @@ import {
   HERO_EDITIONS,
   HERO_EYEBROW,
   HERO_META_LINES,
-  HERO_PAPER,
   HERO_STATEMENT,
   HERO_SUBLINE_PHONE,
   type HeroEdition,
@@ -193,9 +192,7 @@ function DesktopBoard({ edition }: { edition: HeroEdition }) {
 
   return (
     <div
-      // Paper grain on the paper editions only (see .paper-grain); overlay
-      // would turn the coral and ink boards blotchy.
-      className={`hero-board rv-settle${edition.background === HERO_PAPER ? " paper-grain" : ""}`}
+      className="hero-board rv-settle"
       style={
         {
           ...rv(SEQ.board),
@@ -253,7 +250,7 @@ function DesktopBoard({ edition }: { edition: HeroEdition }) {
  * rises in. */
 function MobileHero() {
   return (
-    <div className="hero-m paper-grain rv-settle" style={rv(SEQ.board)}>
+    <div className="hero-m rv-settle" style={rv(SEQ.board)}>
       <div aria-hidden className="hero-m-texture" />
       <div className="hero-m-intro">
         <div

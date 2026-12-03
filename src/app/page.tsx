@@ -75,7 +75,7 @@ function Band({ fill, children }: { fill: CSSProperties; children: ReactNode }) 
         aria-hidden
         data-reveal="open"
         data-reveal-fill
-        className="paper-grain rv-settle absolute inset-0"
+        className="rv-settle absolute inset-0"
         style={{ ...fill, ...rv(0) }}
       />
       {children}
@@ -278,7 +278,7 @@ export default function Home() {
           lower right. Same grid as every numbered section (hidden rail
           column, "06" 64px in, the lockup after it); below lg the title
           folds into the "06" label, as elsewhere. */}
-      <footer id="contact" data-track-section="contact" className="paper-grain relative" style={GRAPH_PAPER}>
+      <footer id="contact" data-track-section="contact" style={GRAPH_PAPER}>
         {/* Motion: restrained — no mask, no movement. It starts as soon as
             the lockup is on screen: the title and call to action fade in
             almost at once, so the CTA is readable straight away; the

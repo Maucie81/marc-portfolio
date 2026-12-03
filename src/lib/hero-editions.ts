@@ -103,8 +103,6 @@ const block = (
   anchor: "left" | "right" = "left",
 ) => lines.map((text, i) => ({ text, x, y: y + i * lineHeight, anchor }));
 
-/** The paper editions' sheet (1, 2 and 4) — HomepageHero grains these. */
-export const HERO_PAPER = "#f8f4eb";
 const INK = "#433835";
 const CORAL = "#ff5841";
 const META_GREY = "#8b837e";
@@ -117,7 +115,7 @@ export const HERO_EDITIONS: HeroEdition[] = [
     label: "ED.01 / 06",
     plate: "BLACK",
     reg: "00",
-    background: HERO_PAPER,
+    background: "#f8f4eb",
     texture: { x: 24, y: 24, w: 1328, h: 518, blend: "multiply" },
     statement: { lines: block(HERO_STATEMENT, 513, 148, 68.848), size: 86.736, lineHeight: 68.848, color: INK, weight: 700, z: 2 },
     subline: { lines: block(SUBLINE, 518, 450, 27.55), size: 21.863, color: INK, weight: 600, tracking: -0.02, z: 2 },
@@ -137,7 +135,7 @@ export const HERO_EDITIONS: HeroEdition[] = [
     label: "ED.02 / 06",
     plate: "CORAL / BLACK",
     reg: "02",
-    background: HERO_PAPER,
+    background: "#f8f4eb",
     statement: {
       lines: [
         { text: HERO_STATEMENT[0], x: 448, y: 145.7 },
@@ -197,7 +195,7 @@ export const HERO_EDITIONS: HeroEdition[] = [
     label: "ED.04 / 06",
     plate: "BLACK / CORAL",
     reg: "03",
-    background: HERO_PAPER,
+    background: "#f8f4eb",
     // Extended past the Figma mask (1.8, 0.2, 1374 × 554) to the full board,
     // so the statement runs off every edge of the frame.
     clip: { x: 0, y: 0, w: 1376, h: 566 },
