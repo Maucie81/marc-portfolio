@@ -27,18 +27,14 @@ export const HERO_STATEMENT = [
   "based in Brooklyn,",
   "New York.",
 ];
-const SUBLINE_A = [
-  "I turn complex problems into products that",
-  "businesses run on and users love.",
+const SUBLINE = [
+  "Fifteen years designing the experiences people",
+  "love and the systems businesses depend on.",
 ];
 /** The subline on the phone hero, in its own two lines. */
 export const HERO_SUBLINE_PHONE = [
-  "I turn complex problems into products that businesses",
-  "run on and users love.",
-];
-const SUBLINE_B = [
-  "I turn complex problems into products",
-  "that businesses run on and users love.",
+  "Fifteen years designing the experiences people love",
+  "and the systems businesses depend on.",
 ];
 
 export type HeroText = {
@@ -122,7 +118,7 @@ export const HERO_EDITIONS: HeroEdition[] = [
     background: "#f8f4eb",
     texture: { x: 24, y: 24, w: 1328, h: 518, blend: "multiply" },
     statement: { lines: block(HERO_STATEMENT, 513, 148, 68.848), size: 86.736, lineHeight: 68.848, color: INK, weight: 700, z: 2 },
-    subline: { lines: block(SUBLINE_A, 518, 450, 27.55), size: 21.863, color: INK, weight: 600, tracking: -0.02, z: 2 },
+    subline: { lines: block(SUBLINE, 518, 450, 27.55), size: 21.863, color: INK, weight: 600, tracking: -0.02, z: 2 },
     eyebrow: { lines: [{ text: HERO_EYEBROW, x: 90, y: 104.6 }], size: 21.863, color: INK, weight: 600, tracking: -0.02, z: 5 },
     name: { lines: block(HERO_NAME, 90, 150, 68.848), size: 86.736, lineHeight: 68.848, color: INK, weight: 700, z: 5 },
     portrait: {
@@ -149,7 +145,7 @@ export const HERO_EDITIONS: HeroEdition[] = [
       ],
       size: 91.333, lineHeight: 86.462, color: "#f84d2d", weight: 700, blend: "multiply", z: 3,
     },
-    subline: { lines: block(SUBLINE_B, 833, 426.7, 27.55), size: 21.863, color: INK, weight: 600, tracking: -0.02, z: 3 },
+    subline: { lines: block(SUBLINE, 833, 426.7, 27.55), size: 21.863, color: INK, weight: 600, tracking: -0.02, z: 3 },
     eyebrow: { lines: [{ text: HERO_EYEBROW, x: 292, y: 95.7 }], size: 22.253, color: INK, weight: 600, tracking: -0.02, z: 4 },
     // Eyebrow + name sit 12px left of the Figma so the slash clears the
     // opening of "Marc"'s c.
@@ -170,7 +166,9 @@ export const HERO_EDITIONS: HeroEdition[] = [
     // Figma bounding box (337, 39.7, 155.1 × 486.6).
     rules: [{ x: 164.55, y: 272.97, w: 500, h: 20, color: "#fff", rotate: -74.23, z: 5 }],
     meta: { color: META_GREY, z: 1 },
-    center: { x: 4.25, y: 0 },
+    // Re-measured for the longer subline: "Favro" to "people" sits 111 px
+    // in from either side, the slash 41 px from top and bottom.
+    center: { x: -39.85, y: 0 },
   },
   // ---------- hero 3 · 254:273366 — flat coral, white ----------
   {
@@ -180,7 +178,7 @@ export const HERO_EDITIONS: HeroEdition[] = [
     reg: "01",
     background: CORAL,
     statement: { lines: block(HERO_STATEMENT, 518, 120.7, 84), size: 87, lineHeight: 84, color: "#fff", weight: 700, z: 2 },
-    subline: { lines: block(SUBLINE_A, 523.8, 462.7, 28.04), size: 22.253, color: "#fff", weight: 600, tracking: -0.02, z: 2 },
+    subline: { lines: block(SUBLINE, 523.8, 462.7, 28.04), size: 22.253, color: "#fff", weight: 600, tracking: -0.02, z: 2 },
     eyebrow: { lines: [{ text: HERO_EYEBROW, x: 74.8, y: 82.3 }], size: 22.253, color: "#fff", weight: 600, tracking: -0.02, z: 5 },
     name: { lines: block(HERO_NAME, 74.8, 120.7, 84), size: 87, lineHeight: 84, color: "#fff", weight: 700, z: 5 },
     portrait: {
@@ -204,7 +202,9 @@ export const HERO_EDITIONS: HeroEdition[] = [
     // −1.25% (vs −0.8% on the other Bold lines): at 165px the gap to
     // Figma's tighter display setting is wider — measured line for line.
     statement: { lines: block(HERO_STATEMENT, -7.2, -4.8, 156.012), size: 164.802, lineHeight: 156.012, color: INK, weight: 700, tracking: -0.0125, blend: "multiply", z: 1 },
-    subline: { lines: block(SUBLINE_A, 815.8, 483.2, 28.04), size: 22.253, color: CORAL, weight: 600, tracking: -0.02, z: 2 },
+    // One line higher than the Figma (483.2), so the longer second line
+    // clears the edition stamp in the corner.
+    subline: { lines: block(SUBLINE, 815.8, 455.16, 28.04), size: 22.253, color: CORAL, weight: 600, tracking: -0.02, z: 2 },
     eyebrow: { lines: [{ text: HERO_EYEBROW, x: 187.9, y: 124.2 }], size: 22.253, color: CORAL, weight: 600, tracking: -0.02, z: 3 },
     name: { lines: block(HERO_NAME, 360.8, 163.2, 81, "right"), size: 100, lineHeight: 81, color: CORAL, weight: 700, z: 3 },
     portrait: {
@@ -223,7 +223,7 @@ export const HERO_EDITIONS: HeroEdition[] = [
     background: INK,
     texture: { x: 23.78, y: 23.79, w: 1328, h: 511, blend: "color-burn" },
     statement: { lines: block(HERO_STATEMENT, 552.8, 145.8, 71), size: 75, lineHeight: 71, color: CORAL, weight: 700, z: 2 },
-    subline: { lines: block(SUBLINE_A, 556.8, 445.8, 28.04), size: 22.253, color: "#fff", weight: 600, tracking: -0.02, z: 2 },
+    subline: { lines: block(SUBLINE, 556.8, 445.8, 28.04), size: 22.253, color: "#fff", weight: 600, tracking: -0.02, z: 2 },
     eyebrow: { lines: [{ text: HERO_EYEBROW, x: 201.8, y: 96.8 }], size: 19, color: CORAL, weight: 600, tracking: -0.02, z: 3 },
     name: { lines: block(HERO_NAME, 345.8, 145.8, 71, "right"), size: 75, lineHeight: 71, color: "#fff", weight: 700, z: 3 },
     portrait: {
@@ -245,7 +245,7 @@ export const HERO_EDITIONS: HeroEdition[] = [
     background: CORAL,
     texture: { x: 24.1, y: 27.5, w: 1328, h: 511, blend: "multiply" },
     statement: { lines: block(HERO_STATEMENT, 553.1, 149.5, 71), size: 75, lineHeight: 71, color: "#fff", weight: 700, z: 2 },
-    subline: { lines: block(SUBLINE_A, 553.1, 453.5, 28.04), size: 22.253, color: "#fff", weight: 600, tracking: -0.02, z: 2 },
+    subline: { lines: block(SUBLINE, 553.1, 453.5, 28.04), size: 22.253, color: "#fff", weight: 600, tracking: -0.02, z: 2 },
     eyebrow: { lines: [{ text: HERO_EYEBROW, x: 176.1, y: 100.5 }], size: 22.253, color: "#fff", weight: 600, tracking: -0.02, z: 3 },
     name: { lines: block(HERO_NAME, 346.1, 149.5, 71, "right"), size: 75, lineHeight: 71, color: "#fff", weight: 700, z: 3 },
     portrait: {
@@ -277,7 +277,7 @@ export const HERO_ROTATION = false;
 
 /** The first-visit edition, the edition when rotation is off, and the
  * no-script fallback. */
-export const HERO_DEFAULT = 1;
+export const HERO_DEFAULT = 2;
 
 /** This session's edition. */
 const STORAGE_KEY = "mf:hero-edition";

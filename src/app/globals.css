@@ -416,12 +416,12 @@ paints over it. */
 /* ---------- Homepage hero editions (HomepageHero.tsx) ----------
    All six editions are in the HTML; this shows the one <html data-hero>
    names, set before first paint by HERO_EDITION_SCRIPT (layout.tsx).
-   Edition 1 is the fallback when the attribute is missing. */
+   Edition 2 (HERO_DEFAULT) is the fallback when the attribute is missing. */
 .hero-edition {
   display: none;
 }
 
-html:not([data-hero]) .hero-edition[data-edition="1"],
+html:not([data-hero]) .hero-edition[data-edition="2"],
 html[data-hero="1"] .hero-edition[data-edition="1"],
 html[data-hero="2"] .hero-edition[data-edition="2"],
 html[data-hero="3"] .hero-edition[data-edition="3"],
