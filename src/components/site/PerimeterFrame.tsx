@@ -225,7 +225,7 @@ export function BottomBand({
         <DoubleLineIcon className="-top-3 right-2" />
         {/* Campaign badge — plain text, no card treatment (Figma: no
             border/bg on 627:51854), anchored left of the right crosshair.
-            Single line per Figma node 752:48622 — "2026 get a new job
+            Single line per Figma node 752:48622 — "2027 get a new job
             campaign • M.Favro / ... " joined with a bullet, not stacked.
             right-16 (64px) from the band's ornament box — the 1440px
             SHEET on capped pages, so it stays on the content edge.
@@ -237,7 +237,7 @@ export function BottomBand({
             the address to the clipboard. */}
         <div className="pointer-events-none absolute right-16 top-1/2 -translate-y-1/2 text-right max-lg:hidden">
           <span className="t-frame-mono whitespace-nowrap normal-case">
-            2026 get a new job campaign / M.Favro / {contact.phone} /{" "}
+            2027 get a new job campaign / M.Favro / {contact.phone} /{" "}
             <CopyEmail email={contact.email} />
           </span>
         </div>
