@@ -3,7 +3,10 @@ import { rv, rvGroup } from "@/lib/motion";
 /**
  * 01 About · Figma 1173:44931 (Portfolio-2026).
  * The intro, 20/28 Bold, on the left; the companies Marc has worked at on
- * the right, 12px apart. Below lg the list drops under the intro. Each
+ * the right, set solid at the body copy's 22px leading, so 12px of space
+ * shows between one name's baseline and the next one's capitals (the 12px
+ * box gap read as ~24px of space; tightened on request 2026-12-03).
+ * Below lg the list drops under the intro. Each
  * company is set in the page's body copy (14/22 Regular, ink-2, like the
  * Recent work and Additional work descriptions) behind a "•" at the same
  * size — on request 2026-12-03, in place of the outlined circles and
@@ -27,7 +30,7 @@ export default function About({ intro, companies }: { intro: string; companies: 
         aria-label="Where I’ve worked"
         data-reveal-group
         style={rvGroup(100, { y: 3, ease: "quiet" })}
-        className="flex shrink-0 flex-col gap-3 lg:w-[220px]"
+        className="flex shrink-0 flex-col lg:w-[220px]"
       >
         {companies.map((company) => (
           <li
