@@ -1,13 +1,13 @@
-import Image from "next/image";
 import { rv, rvGroup } from "@/lib/motion";
 
 /**
  * 01 About · Figma 1173:44931 (Portfolio-2026).
  * The intro, 20/28 Bold, on the left; the companies Marc has worked at on
- * the right, each beside an 8px outlined circle (public/about-dot.svg, the
- * Figma's Ellipse 623), 12px apart. Below lg the list drops under the
- * intro. Each company is set exactly like Recent work's company line
- * (Figma 1173:58118): 16px Medium muted, 14px Regular on phones.
+ * the right, 12px apart. Below lg the list drops under the intro. Each
+ * company is set in the page's body copy (14/22 Regular, ink-2, like the
+ * Recent work and Additional work descriptions) behind a "•" at the same
+ * size — on request 2026-12-03, in place of the outlined circles and
+ * Recent work's company-line style.
  *
  * Motion: the same very quiet treatment as Career history — the intro
  * only fades (500ms), and the companies fade up 3px over 500ms, 100ms
@@ -33,21 +33,13 @@ export default function About({ intro, companies }: { intro: string; companies: 
           <li
             key={company}
             data-reveal="view"
-            className="rv-rise flex items-center gap-2"
+            className="rv-rise flex items-baseline gap-2 text-[14px] leading-[22px] text-ink-2"
             style={rv(0, { dur: 500 })}
           >
-            <Image
-              src="/about-dot.svg"
-              alt=""
-              width={8}
-              height={8}
-              unoptimized
-              className="mr-1 shrink-0"
-            />
-            {/* The same classes as Recent work's company line. */}
-            <span className="text-[14px] tracking-[-0.01em] text-muted md:text-[16px] md:font-medium">
-              {company}
+            <span aria-hidden className="shrink-0">
+              •
             </span>
+            <span>{company}</span>
           </li>
         ))}
       </ul>
