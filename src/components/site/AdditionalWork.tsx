@@ -43,12 +43,13 @@ function Row({ item, reveal }: { item: SmallProject; reveal: boolean }) {
   const title = (
     <>
       {item.title}
-      {/* Phones (Figma 329:2662): its own line, in the title's
-          size and weight. */}
+      {/* Set as Meta data (.t-meta-sm, Roboto Mono 12/20 muted) on
+          request, 2026-12-03 — beside the title from md up, its own line
+          under it on phones (Figma 329:2662's placement). */}
       {live ? null : (
         <>
-          <span className="hidden text-[14px] font-normal tracking-[-0.01em] text-muted md:inline"> — Coming soon</span>
-          <span className="block text-muted md:hidden">Coming soon</span>
+          <span className="t-meta-sm hidden md:inline"> — Coming soon</span>
+          <span className="t-meta-sm block md:hidden">Coming soon</span>
         </>
       )}
     </>
