@@ -1,6 +1,7 @@
 import Link from "next/link";
+import AdditionalWorkMore from "@/components/site/AdditionalWorkMore";
 import CtaArrow from "@/components/site/CtaArrow";
-import type { SmallProject } from "@/lib/home";
+import { additionalWorkShown, type SmallProject } from "@/lib/home";
 import { rv, rvGroup } from "@/lib/motion";
 
 /* The Figma's own line breaks, from 1280px up — the width its columns are
@@ -25,11 +26,65 @@ function Lines({ lines }: { lines: string[] }) {
  * copy, instead of three short ones (on request, 2026-12-03). The gap
  * gives back the 52px, so the list doesn't move.
  *
+ * The list folds after "SOS meditation guide" (additionalWorkShown): a
+ * rule with a + across the project column (AdditionalWorkMore, Figma
+ * 1180:98460) opens the rest.
+ *
  * Motion: quiet, but meant to be seen — each row (the intro, then every
  * lockup) fades up 4px over 500ms once it's properly on screen; rows
  * arriving together step 110ms apart. No masks, no clipping.
  */
 const ROW = rv(0, { dur: 500 });
+
+/** One company / title → / description lockup. Rows behind the fold carry
+ * no reveal: the fold's own opening brings them in. */
+function Row({ item, reveal }: { item: SmallProject; reveal: boolean }) {
+  const live = Boolean(item.href) && !item.comingSoon;
+  const title = (
+    <>
+      {item.title}
+      {/* Phones (Figma 329:2662): its own line, in the title's
+          size and weight. */}
+      {live ? null : (
+        <>
+          <span className="hidden text-[14px] font-normal tracking-[-0.01em] text-muted md:inline"> — Coming soon</span>
+          <span className="block text-muted md:hidden">Coming soon</span>
+        </>
+      )}
+    </>
+  );
+  return (
+    <li
+      data-reveal={reveal ? "view" : undefined}
+      className={`${reveal ? "rv-rise " : ""}flex flex-col gap-1.5`}
+      style={reveal ? ROW : undefined}
+    >
+      <div className="flex flex-col gap-1">
+        <p className="text-[14px] tracking-[-0.01em] text-muted">{item.company}</p>
+        <h3 className="text-[16px] font-semibold leading-6 text-accent">
+          {live ? (
+            <Link
+              href={item.href!}
+              data-track="additional_work"
+              className="group inline-flex items-center gap-2 transition-colors hover:text-[var(--accent-deep)]"
+            >
+              {title}
+              <span className="transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none">
+                <CtaArrow />
+              </span>
+            </Link>
+          ) : (
+            title
+          )}
+        </h3>
+      </div>
+      <p className="max-w-[475px] text-[14px] leading-[22px] text-pretty text-ink-2">
+        <Lines lines={item.description} />
+      </p>
+    </li>
+  );
+}
+
 export default function AdditionalWork({
   intro,
   items,
@@ -37,6 +92,8 @@ export default function AdditionalWork({
   intro: string[];
   items: SmallProject[];
 }) {
+  const shown = items.slice(0, additionalWorkShown);
+  const more = items.slice(additionalWorkShown);
   return (
     <div
       data-reveal-group
@@ -52,55 +109,24 @@ export default function AdditionalWork({
         </p>
       </div>
 
-      <ul className="flex flex-col gap-8 md:gap-[26px]">
-        {items.map((item) => {
-          const live = Boolean(item.href) && !item.comingSoon;
-          const title = (
-            <>
-              {item.title}
-              {/* Phones (Figma 329:2662): its own line, in the title's
-                  size and weight. */}
-              {live ? null : (
-                <>
-                  <span className="hidden text-[14px] font-normal tracking-[-0.01em] text-muted md:inline"> — Coming soon</span>
-                  <span className="block text-muted md:hidden">Coming soon</span>
-                </>
-              )}
-            </>
-          );
-          return (
-            <li
-              key={item.company + item.title}
-              data-reveal="view"
-              className="rv-rise flex flex-col gap-1.5"
-              style={ROW}
-            >
-              <div className="flex flex-col gap-1">
-                <p className="text-[14px] tracking-[-0.01em] text-muted">{item.company}</p>
-                <h3 className="text-[16px] font-semibold leading-6 text-accent">
-                  {live ? (
-                    <Link
-                      href={item.href!}
-                      data-track="additional_work"
-                      className="group inline-flex items-center gap-2 transition-colors hover:text-[var(--accent-deep)]"
-                    >
-                      {title}
-                      <span className="transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none">
-                        <CtaArrow />
-                      </span>
-                    </Link>
-                  ) : (
-                    title
-                  )}
-                </h3>
-              </div>
-              <p className="max-w-[475px] text-[14px] leading-[22px] text-pretty text-ink-2">
-                <Lines lines={item.description} />
-              </p>
-            </li>
-          );
-        })}
-      </ul>
+      {/* The project column: the rows above the fold, then the fold and
+          the rows it opens, on the same 26px rhythm. */}
+      <div className="flex flex-col">
+        <ul className="flex flex-col gap-8 md:gap-[26px]">
+          {shown.map((item) => (
+            <Row key={item.company + item.title} item={item} reveal />
+          ))}
+        </ul>
+        {more.length ? (
+          <AdditionalWorkMore revealStyle={ROW}>
+            <ul className="flex flex-col gap-8 pt-8 md:gap-[26px] md:pt-[26px]">
+              {more.map((item) => (
+                <Row key={item.company + item.title} item={item} reveal={false} />
+              ))}
+            </ul>
+          </AdditionalWorkMore>
+        ) : null}
+      </div>
     </div>
   );
 }
