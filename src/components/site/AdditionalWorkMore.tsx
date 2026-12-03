@@ -1,15 +1,27 @@
 "use client";
 
-import { useCallback, useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import Image from "next/image";
-import { spinExpandGlyph } from "@/components/site/ExpandGlyph";
+import { useId, useState, type CSSProperties, type ReactNode } from "react";
+
+/** Figma ChevronDown (274:20386) — the exported path, with its fill swapped
+ * for currentColor (as CtaArrow does) so it always matches the label. */
+function ChevronDown({ className = "" }: { className?: string }) {
+  return (
+    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden className={`shrink-0 ${className}`}>
+      <path
+        d="M10.7402 4.50023L6 9.24047L1.25977 4.50023L2.25 3.51L6 7.26L9.75 3.51L10.7402 4.50023Z"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}
 
 /**
- * Additional work's fold · Figma 1180:98460 — a 1px black rule the width
- * of the project column with the Figma's 12px circle-plus (public/
- * additional-work-more.svg, "Exclude" 1180:98454) centered in it, 6px of
- * air either side. Clicking it opens the rest of the list underneath; the
- * plus spins to an × (the site's expand-glyph spin) and closes it again.
+ * Additional work's fold · Figma 1183:101079 — "More" in the company line's
+ * style (14px Regular, muted, −1%), 5px to a 12px chevron, 26px under the
+ * last row like the rows themselves. Clicking it opens the rest of the list
+ * above it, so it ends up under the last project, reading "Less" with the
+ * chevron turned up; clicking again closes the list. Hover darkens it to
+ * ink-2, like Career history's links.
  *
  * The opening is the case-study ExpandCollapse's: grid rows 0fr → 1fr
  * over 450ms, the rows fading in 150ms behind. The hidden rows carry no
@@ -20,47 +32,14 @@ export default function AdditionalWorkMore({
   revealStyle,
 }: {
   children: ReactNode;
-  /** The row reveal the toggle arrives with, as one of the list's rows. */
+  /** The row reveal the button arrives with, as one of the list's rows. */
   revealStyle: CSSProperties;
 }) {
   const [open, setOpen] = useState(false);
-  const glyphRef = useRef<HTMLSpanElement | null>(null);
   const id = useId();
-
-  const toggle = useCallback(() => {
-    const next = !open;
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      spinExpandGlyph(glyphRef.current, next);
-    }
-    setOpen(next);
-  }, [open]);
 
   return (
     <>
-      <div data-reveal="view" className="rv-rise pt-8 md:pt-[26px]" style={revealStyle}>
-        <button
-          type="button"
-          onClick={toggle}
-          aria-expanded={open}
-          aria-controls={id}
-          aria-label={open ? "Show fewer projects" : "Show more projects"}
-          // 8px of extra hit area above and below, given back so the
-          // rule sits exactly where the 12px glyph puts it.
-          className="-my-2 flex w-full cursor-pointer items-center gap-1.5 py-2 transition-opacity hover:opacity-75"
-        >
-          <span aria-hidden className="h-px flex-1 bg-black" />
-          <span
-            ref={glyphRef}
-            aria-hidden
-            className="block shrink-0"
-            style={{ transform: open ? "rotate(45deg)" : undefined }}
-          >
-            <Image src="/additional-work-more.svg" alt="" width={12} height={12} unoptimized className="block" />
-          </span>
-          <span aria-hidden className="h-px flex-1 bg-black" />
-        </button>
-      </div>
-
       <div
         id={id}
         inert={!open}
@@ -74,6 +53,24 @@ export default function AdditionalWorkMore({
         >
           {children}
         </div>
+      </div>
+
+      <div data-reveal="view" className="rv-rise pt-8 md:pt-[26px]" style={revealStyle}>
+        <button
+          type="button"
+          onClick={() => setOpen((o) => !o)}
+          aria-expanded={open}
+          aria-controls={id}
+          className="flex cursor-pointer items-center gap-[5px] text-[14px] tracking-[-0.01em] text-muted transition-colors hover:text-ink-2"
+        >
+          {open ? "Less" : "More"}
+          <span className="sr-only"> projects</span>
+          <ChevronDown
+            className={`transition-transform duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] motion-reduce:transition-none ${
+              open ? "rotate-180" : ""
+            }`}
+          />
+        </button>
       </div>
     </>
   );

@@ -27,8 +27,8 @@ function Lines({ lines }: { lines: string[] }) {
  * gives back the 52px, so the list doesn't move.
  *
  * The list folds after "SOS meditation guide" (additionalWorkShown): a
- * rule with a + across the project column (AdditionalWorkMore, Figma
- * 1180:98460) opens the rest.
+ * "More ⌄" under the last row (AdditionalWorkMore, Figma 1183:101079)
+ * opens the rest above it.
  *
  * Motion: quiet, but meant to be seen — each row (the intro, then every
  * lockup) fades up 4px over 500ms once it's properly on screen; rows
@@ -110,8 +110,8 @@ export default function AdditionalWork({
         </p>
       </div>
 
-      {/* The project column: the rows above the fold, then the fold and
-          the rows it opens, on the same 26px rhythm. */}
+      {/* The project column: the rows above the fold, then the rows the
+          fold opens and the More button, on the same 26px rhythm. */}
       <div className="flex flex-col">
         <ul className="flex flex-col gap-8 md:gap-[26px]">
           {shown.map((item) => (

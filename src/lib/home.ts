@@ -132,8 +132,8 @@ export const additionalWorkIntro = [
   "but that I had fun doing.",
 ];
 
-/** How many Additional work rows show before the + fold (through "SOS
- * meditation guide"); the rest open from it (Figma 1180:98460). */
+/** How many Additional work rows show before the More fold (through "SOS
+ * meditation guide"); the rest open from it (Figma 1183:101079). */
 export const additionalWorkShown = 3;
 
 export const additionalWork: SmallProject[] = [
