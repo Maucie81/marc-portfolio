@@ -5,9 +5,10 @@ import { type RefObject, type UIEvent, useCallback, useEffect, useRef, useState 
 import { LIBRARY_TILES, SHEET_HEIGHT, SHEET_WIDTH, TILE_OUTLINE } from "@/lib/reference-library";
 
 /**
- * 03 My personal reference library · Figma Photos frame 263:280507.
+ * 04 My personal reference library · Figma Photos frame 263:280507, restyled
+ * per 1173:80885 (Portfolio-2026).
  *
- * A dark #433835 shell (23.56px padding, 12px corners, 3/4/7 shadow) holds
+ * A white shell (11.5px padding, 12px corners, 3/4/7 shadow) holds
  * a fixed window; inside it the Figma's own contact sheet — mixed sizes,
  * square corners, white 11.3px outlines, ~12px gutters — scrolls
  * vertically, exactly as the Figma prototype does. The window keeps a white
@@ -23,7 +24,7 @@ import { LIBRARY_TILES, SHEET_HEIGHT, SHEET_WIDTH, TILE_OUTLINE } from "@/lib/re
  *
  * Motion: once, as it scrolls in, the whole panel — shell, window and
  * sheet together — softly becomes visible like every card on the page
- * (.rv-soft), following the title. No tile animates by itself, and
+ * (.rv-soft), following the intro. No tile animates by itself, and
  * scrolling works throughout.
  *
  * Then the sheet drifts down on its own, slowly, so it reads as something

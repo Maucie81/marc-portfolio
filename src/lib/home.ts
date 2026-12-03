@@ -185,6 +185,10 @@ export const roles: Role[] = [
   { company: "Stitch Fix", title: "User Experience Designer", period: "2015 — 2017" },
 ];
 
+/** 01 About — the intro beside the list of companies (`roles`). */
+export const about =
+  "I like hard, messy problems, especially the ones inside big, antiquated systems. I’m happiest when I can sink my teeth into one, talk to the people living with it, and ship something that makes their day a little easier. Outside of work, I’m usually investigating a new corner of the city, walking my dog Harrison, or trying to track down the perfect chocolate chip cookie. Sometimes all three at once.";
+
 /** Skills & Specializations — the desktop/tablet rows (phones flow them as
  * one run). Rebalanced into three fuller lines so no skill sits alone. */
 export const skills = [

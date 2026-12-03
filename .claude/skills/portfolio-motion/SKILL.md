@@ -12,7 +12,7 @@ This documents what's already built. It is not a proposal. When this file and th
 - `src/app/globals.css`, section "Motion system": the `--motion-*` tokens, the `.rv-*` keyframes, and the hold/play/done rules
 - `src/components/site/motion/RevealObserver.tsx`: trigger lines, opening-screen steps, image waits, `retire()`
 - `src/components/case-study/ReadingMotion.tsx` and `HorizontalTrack.tsx`: case-study triggers and the pinned track
-- Per-component constants: `RecentWork.tsx`, `AdditionalWork.tsx`, `CareerHistory.tsx`, `ReferenceLibrary.tsx`, `app/page.tsx` (library title, footer), `ExpandGlyph.tsx`, `ExpandCollapse.tsx`, `PersistentHeader.tsx`
+- Per-component constants: `RecentWork.tsx`, `AdditionalWork.tsx`, `CareerHistory.tsx`, `ReferenceLibrary.tsx`, `app/page.tsx` (library intro, footer), `About.tsx`, `ExpandGlyph.tsx`, `ExpandCollapse.tsx`, `PersistentHeader.tsx`
 
 **Out of scope:** `lab/*` (comix, riso, scroll-strip), Harrison's app (`/harrison`, `/work/harrisons-app`) and the proof-notes tool UI. These have their own behavior and aren't part of this system.
 
@@ -102,11 +102,12 @@ This documents what's already built. It is not a proposal. When this file and th
 | Hero | expressive | board settle, then masked type, the portrait clip, subline, metadata (above) |
 | Section furniture (rail, number, title), opening screen only | quiet | 4px rise / fade, 500ms, quiet ease (`FURNITURE`) |
 | Recent work | soft | each card is one unit: its copy column, panel and tag row all carry the same soft reveal (8px/850ms) at the same moment. Nothing inside a card is on its own clock. The reveal sits on those three parts, not the article, so the z-39 panel is never inside an animating wrapper |
+| About | very quiet | Career's values: intro fades 500ms, quiet<br>companies: 3px rise, 500ms, 100ms apart, quiet |
 | Additional work | quiet | rows: 4px rise, 500ms, quiet, 110ms apart |
-| Reference library | expressive (the second moment) | title: 3 masked lines, 720ms, 90ms apart (on phones, one 18px line whose words rise the same way)<br>copy: fade at 320ms (500ms, quiet)<br>whole panel: soft reveal as one, 250ms behind the title block<br>no tile animates on its own<br>then the sheet **drifts** down inside its window (see below) |
+| Reference library | soft | title: section furniture, like every section's (since 2026-12-03 it's the 16px label, not a masked display title)<br>intro: fade (500ms, quiet)<br>whole panel: soft reveal as one, 250ms behind the intro<br>no tile animates on its own<br>then the sheet **drifts** down inside its window (see below) |
 | Career | very quiet | heading: fade 500ms<br>roles: 3px rise, 500ms, 100ms apart, quiet |
 | Skills | static-ish | one block fades, 350ms, quiet trigger |
-| Footer | restrained | halftone fade 550ms<br>title and lockup fade 400ms at +60ms<br>contact line at +180ms<br>quiet trigger, no movement |
+| Footer | restrained | (graph paper since 2026-12-03, no halftone) title and lockup fade 400ms at +60ms<br>contact line at +180ms<br>quiet trigger, no movement |
 
 ### Case-study roles (`READING_ROLES`)
 
@@ -170,7 +171,7 @@ The deleted "sheet glide" was a reveal on the sheet; this is a different thing a
 
 | Token | Value | Used for |
 |---|---|---|
-| `--motion-ease` | `cubic-bezier(0.22, 1, 0.36, 1)` | the default for `.rv-line`, `.rv-rise`, `.rv-fade` and `.rv-clip`: hero type, library title, cover title, hero subline and metadata. A long exponential settle, no overshoot |
+| `--motion-ease` | `cubic-bezier(0.22, 1, 0.36, 1)` | the default for `.rv-line`, `.rv-rise`, `.rv-fade` and `.rv-clip`: hero type, cover title, hero subline and metadata. A long exponential settle, no overshoot |
 | `--motion-ease-settle` | `cubic-bezier(0.3, 0.5, 0.2, 1)` | the lift of both the soft reveal and the settle. A long tail: about 60% gone by 200ms; the last px take the rest |
 | `--motion-ease-settle-fade` | `cubic-bezier(0.25, 0.1, 0.25, 1)` (CSS `ease`) | the fade of both. The soft reveal runs it over its full 850ms; the settle over 80% of 750ms, so its last lift happens fully opaque |
 | `--motion-ease-quiet` | `cubic-bezier(0.4, 0, 0.2, 1)` | quiet copy (`ease: "quiet"`). A soft start, so text becomes visible rather than popping in |
@@ -191,11 +192,10 @@ The deleted "sheet glide" was a reveal on the sheet; this is a different thing a
 - **Hero type is the most deliberate thing on the page** (800ms masked lines). Cards and content blocks share one soft reveal (850ms/8px), longer but with far less travel. Text is quieter still (500–650ms, 3–6px). Captions only fade.
 - **Staggers by context:**
   - hero lines: 100ms
-  - library title lines: 90ms
   - opening-screen steps and case-study groups: 120ms
   - Additional work rows: 110ms
   - Career rows: 100ms
-  - library title → panel: 250ms
+  - library intro → panel: 250ms
   - Recent work copy: 90ms
 - **Trigger lines by context:** homepage 12%, quiet 2%, case studies 20% from the arrival edge.
 - **Distances by context:** homepage text moves ≤4px (the hero subline's 8px is part of the expressive hero). Case-study headings move 6px and body 5px, one block per section, never per paragraph.
@@ -212,7 +212,7 @@ The deleted "sheet glide" was a reveal on the sheet; this is a different thing a
 | Homepage copy and section furniture | 4px |
 | Career rows | 3px |
 | Captions, metadata, Skills, footer, library copy | 0px (opacity only) |
-| Masked lines (hero, library title, cover title) | travel about 1.15em, but under a fixed mask that holds still. They read as type rising from its baseline, not a block moving |
+| Masked lines (hero, cover title) | travel about 1.15em, but under a fixed mask that holds still. They read as type rising from its baseline, not a block moving |
 | Hover | 2px: only the arrow on Additional work's live links |
 
 The only horizontal motion is the scroll-driven track itself and that 2px arrow.
@@ -268,7 +268,7 @@ Hover changes color, opacity, a ring, or (CTAs only) a faint drop shadow. Things
 
 From the code comments and from directions tried and rejected:
 - **Wipes, hard masks or drift on cards.** `rv-wipe`, `rv-drift` and `rv-glide` were deleted, along with Recent work's hard wipe, its device drift, and the library sheet's glide.
-- **Masked rises everywhere** (rejected as "abrupt and repetitive"). Masks are only for big display type: the hero, the library title and the case-study cover title.
+- **Masked rises everywhere** (rejected as "abrupt and repetitive"). Masks are only for big display type: the hero and the case-study cover title (the library's masked title went with its 2026-12-03 restyle).
 - **Front-loaded expo-out curves on everything** (rejected as "too abrupt… more animated than elegant"). Fades on front-loaded curves read as pops.
 - **Overshoot, bounce and springs.** Code comments say "no overshoot" for every reveal.
 - **Animating the shell or chrome**, or route/page transitions.

@@ -4,7 +4,7 @@ import type { Role } from "@/lib/home";
 import { rv, rvGroup } from "@/lib/motion";
 
 /**
- * 04 Career history + Skills & Specializations · Figma 247:272775.
+ * 05 Career history + Skills & Specializations · Figma 247:272775.
  * Compact provenance, not a résumé: company / title / dates in 220px
  * columns (56px apart, rows 36px apart), each marked by a numbered accent
  * dot, with small links to that company's case studies under it (any

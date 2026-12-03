@@ -1,7 +1,7 @@
 import { FURNITURE, rv } from "@/lib/motion";
 
 /**
- * The 01–05 marker in the left margin. `reveal`: on the homepage it fades
+ * The 01–06 marker in the left margin. `reveal`: on the homepage it fades
  * up with the opening screen when it's on it (data-reveal="open", see
  * src/lib/motion.ts); otherwise it's static.
  */

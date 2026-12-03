@@ -77,8 +77,8 @@ html:has(#home) {
 /* Phones/tablets: Safari fills the strip behind its bottom toolbar with the
    page's base colour — and iOS Safari takes it from <body>, not <html>.
    White read as a gap under the footer, so on the homepage both are the
-   ink of its last line, the footer credit strip; the white gaps between
-   bands paint their own white (BandGap in page.tsx). (Desktop's fixed white
+   graph paper of its last band, the footer; the white gaps between bands
+   paint their own white (BandGap in page.tsx). (Desktop's fixed white
    bottom band covers that edge.) */
 @media (max-width: 1023.98px) {
   html {
@@ -87,17 +87,51 @@ html:has(#home) {
 
   html:has(#home),
   html:has(#home) body {
-    background: var(--ink-deeper);
+    background: #fcf9f1;
   }
 }
 
 /* Chrome on phones docks its address bar right under the page's last line,
-   the footer credit (page.tsx) — 8px of air there. Safari's toolbar already
-   clears it, so it stays as is. data-browser is set before first paint
-   (layout.tsx), so nothing moves once the page is up. From sm up the credit
-   already has this padding. */
+   the footer credit (page.tsx). The credit's own 24px under it on phones is
+   the air it needs; this keeps that true if the credit's padding changes.
+   data-browser is set before first paint (layout.tsx), so nothing moves
+   once the page is up. */
 html[data-browser="chrome-mobile"] .footer-credit {
-  padding-bottom: 0.5rem;
+  padding-bottom: 1.5rem;
+}
+
+/* ---------- Footer (page.tsx) · Figma 1173:71396 ----------
+   The call to action, 40px Bold in the accent ("Display/Desktop -
+   Headlines"). It stays on one line: from md it scales down with the
+   column (it's about 21.6em wide; 22 leaves a little air) so it never wraps; phones show the short
+   "Get in touch →". */
+.footer-cta {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.26;
+  letter-spacing: 0;
+  color: var(--accent);
+}
+
+@media (min-width: 768px) {
+  .footer-cta {
+    font-size: min(2.5rem, (100vw - 6rem) / 22);
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 1024px) {
+  .footer-cta {
+    font-size: min(2.5rem, (100vw - 16rem) / 22);
+  }
+}
+
+/* "Built using …" — Roboto Mono 11/20 in the accent. */
+.footer-credit {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  line-height: 20px;
+  color: var(--accent);
 }
 
 body {
@@ -586,44 +620,36 @@ html[data-hero="6"] .hero-edition[data-edition="6"] {
   letter-spacing: -0.01em;
 }
 
-/* ---------- Reference library (ReferenceLibrary.tsx) ----------
-   Figma 247:268290: the title and copy are set on cap height to baseline
-   (vertical trim), so the pair centers on the visible type, not on the
-   line boxes. Same Google Sans Flex metrics as .hero-line. */
-.lib-title,
-.lib-copy {
-  margin-top: calc(0.376em - 0.5lh);
-  margin-bottom: calc(0.34em - 0.5lh);
+/* ---------- Reference library (page.tsx + ReferenceLibrary.tsx) ----------
+   Figma 1173:80879 (Portfolio-2026): the section title is every section's
+   16px label (.t-section-title, beside the rail's first circle), and the
+   intro sits on the right, 20px Bold, its right edge on the panel's. */
+.lib-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
 }
 
-/* 80/70 Bold at the 1440 frame, right-aligned in a 475px box. */
-.lib-title {
-  width: max-content;
-  min-width: 5.94em;
-  white-space: nowrap;
-  font-size: clamp(2.75rem, 5.56vw, 5rem);
+.lib-copy {
+  max-width: 490px;
+  font-size: 1.25rem;
   font-weight: 700;
-  line-height: 0.875;
-  letter-spacing: 0;
-  text-align: right;
+  line-height: 1.26;
+  letter-spacing: -0.01em;
   color: var(--ink-deep);
 }
 
-/* The 8.45 × 271.8 accent bar beside it, in the title's own em. */
-.lib-bar {
-  width: 0.106em;
-  height: 3.4em;
-  font-size: clamp(2.75rem, 5.56vw, 5rem);
-  background: var(--accent);
-}
+@media (min-width: 1024px) {
+  .lib-head {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 30px;
+  }
 
-/* 27/32 Bold. */
-.lib-copy {
-  font-size: clamp(1.25rem, 1.875vw, 1.6875rem);
-  font-weight: 700;
-  line-height: 1.185;
-  letter-spacing: 0;
-  color: var(--ink-deep);
+  .lib-head .t-section-title {
+    margin: 0;
+  }
 }
 
 /* Phones: headings set on cap height to baseline, as the phone Figma trims
@@ -637,47 +663,49 @@ html[data-hero="6"] .hero-edition[data-edition="6"] {
   }
 }
 
-/* Phones (Figma 342:2469): the title is an 18px heading on one line,
-   without the bar, and the copy 14/22 body — like every other section's
-   heading and intro. The title keeps its cap-to-baseline trim. */
+/* Phones (Figma 342:2469) keep their own heading: the title as an 18px
+   Bold line, set cap height to baseline (so it shows here, where
+   .t-section-title is otherwise visually hidden), and the intro as 14/22
+   body 8px under it — like every other section's heading and intro. */
 @media (max-width: 767.98px) {
-  .lib-copy {
-    margin: 0;
-  }
-
   .lib-title {
+    position: static;
     width: auto;
-    min-width: 0;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
     white-space: normal;
+    margin-top: calc(0.376em - 0.5lh);
+    margin-bottom: calc(0.34em - 0.5lh);
     font-size: 1.125rem;
+    font-weight: 700;
     line-height: 1.5rem;
     letter-spacing: -0.01em;
-    text-align: left;
-  }
-
-  .lib-bar {
-    display: none;
+    color: var(--ink-deep);
   }
 
   .lib-copy {
+    max-width: none;
     font-size: 0.875rem;
     font-weight: 400;
     line-height: 1.375rem;
+    letter-spacing: 0;
     color: var(--ink-2);
   }
 }
 
-/* The shell: Figma "Photos" 263:280507 — #433835, 23.56px padding, 12px
-   corners, 3/4/7 shadow at 15%. It's the query container the sheet scales
-   against. No max-width: it runs to the same right edge as every other
-   section. --lib-gutter is the window's frame and the tiles' outlines. */
+/* The shell: Figma "Photos" 1173:80885 (Portfolio-2026) — white, 11.5px
+   padding, 12px corners, 3/4/7 shadow at 15%. It's the query container the
+   sheet scales against. No max-width: it runs to the same right edge as
+   every other section. --lib-gutter is the window's frame and the tiles'
+   outlines. */
 .lib-panel {
-  --lib-pad: 12px;
+  --lib-pad: 11.5px;
   --lib-gutter: #fff;
   container-type: inline-size;
   padding: var(--lib-pad);
   border-radius: 12px;
-  background: var(--ink-deep);
+  background: #fff;
   box-shadow: 3px 4px 7px rgba(0, 0, 0, 0.15);
 }
 
@@ -690,12 +718,6 @@ html[data-hero="6"] .hero-edition[data-edition="6"] {
     --lib-gutter: var(--ink-deeper);
     background: var(--ink-deeper);
     box-shadow: none;
-  }
-}
-
-@media (min-width: 1024px) {
-  .lib-panel {
-    --lib-pad: 23.557px;
   }
 }
 
@@ -789,14 +811,27 @@ html[data-hero="6"] .hero-edition[data-edition="6"] {
 /* Square-cornered panels; the white between them is the window itself. */
 .lib-tile {
   position: absolute;
-  overflow: hidden;
   background: #fff;
+}
+
+/* Each framed photo carries the Figma's inner shadow (0 −6 34, 15%) across
+   the photo and its white frame, so the frames read as paper, not as a
+   flat white field. Not on phones, where the frames are the shell's ink. */
+@media (min-width: 768px) {
+  .lib-tile::after {
+    content: "";
+    position: absolute;
+    inset: calc(-11.315 * var(--u));
+    pointer-events: none;
+    box-shadow: inset 0 calc(-6 * var(--u)) calc(34 * var(--u)) rgb(0 0 0 / 0.15);
+  }
 }
 
 .lib-open {
   display: block;
   width: 100%;
   height: 100%;
+  overflow: hidden;
   padding: 0;
   border: 0;
   background: none;
