@@ -624,7 +624,8 @@ html[data-hero="6"] .hero-edition[data-edition="6"] {
    Figma 1173:80879 (Portfolio-2026): the section title is every section's
    16px label (.t-section-title, beside the rail's first circle), with the
    intro 20px Bold underneath it (moved from the right on request,
-   2026-12-03). */
+   2026-12-03), 60px under the title like every other section's first
+   line (About, A little bit more, Where I've been). */
 .lib-head {
   display: flex;
   flex-direction: column;
@@ -642,7 +643,7 @@ html[data-hero="6"] .hero-edition[data-edition="6"] {
 
 @media (min-width: 1024px) {
   .lib-head {
-    gap: 0.75rem;
+    gap: 3.75rem;
   }
 
   .lib-head .t-section-title {
