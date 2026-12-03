@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import CtaArrow from "@/components/site/CtaArrow";
@@ -91,57 +92,48 @@ function PhoneMockup({ project, eager }: { project: Project; eager: boolean }) {
   );
 }
 
-/** Platform design • Research • … — Roboto Mono 10/20 in accent with a
- * Google Sans 14px "•" between, under the panel (215:210859). Right-aligned
- * to the panel's edge when stacked; side by side, right under a right-hand
- * panel and left under a left-hand one.
- *
- * Kept to one line: everything is sized in em off the row's font size,
- * which is 10px unless the row wouldn't fit the panel's width (the
- * wrapper is a size container), then shrinks to fit — never below 8px;
- * past that it wraps instead. Hidden on phones (< 640px). */
-function SkillTags({
-  skills,
-  align,
-  overhang,
-}: {
-  skills: string[];
-  align: "start" | "end";
-  overhang: boolean;
-}) {
-  // The row's width at a 1px font: mono glyphs are 0.6em, and each skill
-  // after the first adds its dot (~0.7em) and two 1em gaps. 4% spare.
-  const em = (skills.join("").length * 0.6 + (skills.length - 1) * 2.7) * 1.04;
+/** Project focus · Figma "Meta data" 1181:98547 — Roboto Mono 10px in
+ * #444440 at 60%, two skills to a line with a 6px "•" between (6px either
+ * side), lines 18px apart, 12px under the description. Each line holds its
+ * pair on one line. Hidden on phones (< 640px), as the old tag row was. */
+function ProjectMeta({ skills }: { skills: string[] }) {
+  const lines: string[][] = [];
+  for (let i = 0; i < skills.length; i += 2) lines.push(skills.slice(i, i + 2));
   return (
     <ul
       aria-label="Project focus"
-      className={`rv-soft hidden flex-wrap items-center gap-x-[1em] pb-1 pt-2 sm:flex sm:justify-end ${align === "start" ? "md:justify-start" : ""} ${
-        overhang ? "md:-mb-2.5" : ""
-      }`}
-      style={{
-        ...CARD,
-        fontSize: `max(8px, min(10px, ${(100 / em).toFixed(3)}cqw))`,
-      }}
+      className="mt-3 hidden flex-col text-[10px] leading-[18px] text-[rgba(68,68,64,0.6)] sm:flex"
     >
-      {skills.map((skill, i) => (
-        <li key={skill} className="flex items-center gap-[1em]">
-          {i > 0 ? (
-            <span aria-hidden className="text-[1.4em] leading-none text-accent">
-              •
-            </span>
-          ) : null}
-          <span className="whitespace-nowrap leading-5 text-accent [font-family:var(--font-mono),ui-monospace,monospace]">
-            {skill}
-          </span>
+      {lines.map((line) => (
+        <li key={line.join()} className="flex items-center gap-1.5 whitespace-nowrap">
+          {line.map((skill, i) => (
+            <Fragment key={skill}>
+              {i > 0 ? (
+                <>
+                  <span aria-hidden className="w-1.5 text-center [font-family:var(--font-display),system-ui,sans-serif]">
+                    •
+                  </span>
+                  <span className="sr-only">, </span>
+                </>
+              ) : null}
+              <span className="[font-family:var(--font-mono),ui-monospace,monospace]">{skill}</span>
+            </Fragment>
+          ))}
         </li>
       ))}
     </ul>
   );
 }
 
+/** Figma 1181:98543: a text link now, not the filled button — 14px
+ * SemiBold accent, 4px to the 12px arrow, 36px under the meta data. Hover
+ * deepens the color, like the phone link. */
 function ProjectCta({ project, className }: { project: Project; className: string }) {
   return project.href ? (
-    <Link href={project.href} className={`cta self-start justify-self-start ${className}`}>
+    <Link
+      href={project.href}
+      className={`w-fit items-center gap-1 text-[14px] font-semibold leading-6 text-accent transition-colors hover:text-[var(--accent-deep)] ${className}`}
+    >
       Project Preview
       <CtaArrow />
     </Link>
@@ -181,6 +173,13 @@ function Lines({ lines }: { lines: string[] }) {
  * 215:211653. 379px of copy and a 714px panel with a 32px gutter, the
  * panel alternating sides card to card — kept side by side, scaling down,
  * from 768px up; below that the copy stacks over the panel. Copy is ~25–30% of the row.
+ *
+ * Lockup · Figma 1181:98582 (2026-12-03): company, title, description,
+ * the meta data, then the text-link CTA, the whole lockup centered on the
+ * panel (and the panel on it, wherever the lockup is the taller). The
+ * card keeps the old tag row's room under the panel (32px on the first
+ * card, 22px on the others, whose row overhung their frame by 10px), so
+ * no card moves.
  */
 function ProjectCard({ project, index }: { project: Project; index: number }) {
   const mediaLeft = project.media === "left";
@@ -194,21 +193,24 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       // screen (lib/analytics/exposure.ts), by its case study's slug.
       data-track-card={project.href?.startsWith("/work/") ? project.href.slice(6) : undefined}
       className={`relative grid scroll-mt-[100px] gap-y-4 lg:scroll-mt-[90px] md:gap-x-8 md:gap-y-0 ${
+        index === 0 ? "md:pb-8" : "md:pb-[22px]"
+      } ${
         mediaLeft
           ? "md:grid-cols-[minmax(0,714fr)_minmax(0,379fr)]"
           : "md:grid-cols-[minmax(0,379fr)_minmax(0,714fr)]"
       }`}
     >
       {/* Project Info · 215:210120 — company 16 Medium, title 20 Bold,
-          description 14/22, 20px to the CTA — one lockup at every width
-          (above the panel when stacked). The first card's copy tops
-          out against its panel; the others center on their 402px info box
-          — the panel's height less 10px, i.e. 32px clear of the bottom of
-          their 434px frame (see the tag row's overhang below). */}
+          description 14/22, then the meta data and the CTA — one lockup at
+          every width (above the panel when stacked), centered on the panel.
+          "hold" (Headspace) keeps its copy where the old lockup (copy,
+          20px, a 32px button) sat, centered 5px over the panel's middle:
+          the new lockup is 56px taller (12 + 36 meta, 36 + 24 CTA, against
+          20 + 32), so it centers with 46px less room below it. */}
       <div
-        className={`rv-soft flex flex-col gap-5 md:row-start-1 ${
+        className={`rv-soft flex flex-col md:row-start-1 md:self-center ${
           mediaLeft ? "md:col-start-2" : "md:col-start-1"
-        } ${project.copyAlign === "center" ? "md:mb-8 md:self-center" : "md:self-start"}`}
+        } ${project.copyAlign === "hold" ? "md:mb-[-46px]" : ""}`}
         style={CARD}
       >
         {/* Phones · Figma 326:4133: the company in Career history's date
@@ -227,11 +229,12 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             <Lines lines={project.description} />
           </p>
         </div>
-        <ProjectCta project={project} className="hidden md:inline-flex" />
+        <ProjectMeta skills={project.skills} />
+        <ProjectCta project={project} className="mt-9 hidden md:flex" />
       </div>
 
-      {/* Panel + its metadata row. The whole panel opens the case study. */}
-      <div className={`[container-type:inline-size] md:row-start-1 ${mediaLeft ? "md:col-start-1" : "md:col-start-2"}`}>
+      {/* The panel. The whole panel opens the case study. */}
+      <div className={`md:row-start-1 md:self-center ${mediaLeft ? "md:col-start-1" : "md:col-start-2"}`}>
         {project.href ? (
           <Link
             href={project.href}
@@ -248,14 +251,6 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           </>
         )}
         <PhoneProjectLink project={project} />
-        {/* Figma's second and third card frames are 434px tall, so their
-            32px tag row overhangs the frame by 10px — and the next card
-            and the section's bottom padding are measured from the frame. */}
-        <SkillTags
-          skills={project.skills}
-          align={mediaLeft ? "start" : "end"}
-          overhang={index > 0}
-        />
       </div>
 
       {/* Phones: the whole card opens the case study (per direct request).

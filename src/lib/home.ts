@@ -22,10 +22,11 @@ export type Project = {
   };
   /** Which side the mockup sits on at desktop — the cards alternate. */
   media: "right" | "left";
-  /** Figma tops out the first card's copy against its panel and centers the
-   * other two. */
-  copyAlign: "start" | "center";
-  /** Project-specific production metadata under the panel. */
+  /** "center": the whole lockup (copy, meta data, CTA) centers on the
+   * panel. "hold": the copy stays where the old centered lockup had it and
+   * the meta data and CTA hang below (Headspace, on request 2026-12-03). */
+  copyAlign: "center" | "hold";
+  /** Project-specific production metadata, under the description. */
   skills: string[];
   /** Shorter name for its link under the company in Career history, when
    * the title is too long for that column. */
@@ -49,7 +50,7 @@ export const projects: Project[] = [
       box: { x: 77, y: 28, w: 559.64, h: 358 },
     },
     media: "right",
-    copyAlign: "start",
+    copyAlign: "center",
     skills: [
       "Publisher tooling",
       "Data visualization",
@@ -74,7 +75,7 @@ export const projects: Project[] = [
       box: { x: 77, y: 28, w: 558.11, h: 357.28 },
     },
     media: "left",
-    copyAlign: "center",
+    copyAlign: "hold",
     skills: [
       "B2B platform",
       "Information architecture",
