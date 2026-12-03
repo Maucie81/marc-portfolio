@@ -127,9 +127,8 @@ export type SmallProject = {
 };
 
 export const additionalWorkIntro = [
-  "Projects that didn’t warrant",
-  "a full case study, but that I had",
-  "fun doing.",
+  "Projects that didn’t warrant a full case study,",
+  "but that I had fun doing.",
 ];
 
 export const additionalWork: SmallProject[] = [
@@ -148,9 +147,53 @@ export const additionalWork: SmallProject[] = [
     company: "Yahoo",
     title: "Data visualization at scale",
     description: [
+      // Rebroken 2026-12-03: the Figma's second line is wider than the
+      // 475px measure and wrapped into a stray "shared CMS" line.
       "The charting and data visualization system built for the Partner Portal,",
-      "along with the shared visualization framework it runs on — built on a shared CMS",
-      "foundation used across the platform.",
+      "along with the shared visualization framework it runs on — built on",
+      "a shared CMS foundation used across the platform.",
+    ],
+    href: null,
+    comingSoon: true,
+  },
+  // Added 2026-12-03 as coming soon. The descriptions are placeholder
+  // lorem ipsum until the real copy is written.
+  {
+    company: "Headspace",
+    title: "SOS meditation guide",
+    description: [
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do",
+      "eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+    ],
+    href: null,
+    comingSoon: true,
+  },
+  {
+    company: "Headspace",
+    title: "Community stories",
+    description: [
+      "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris",
+      "nisi ut aliquip ex ea commodo consequat.",
+    ],
+    href: null,
+    comingSoon: true,
+  },
+  {
+    company: "HotelTonight",
+    title: "App redesign",
+    description: [
+      "Duis aute irure dolor in reprehenderit in voluptate velit esse",
+      "cillum dolore eu fugiat nulla pariatur.",
+    ],
+    href: null,
+    comingSoon: true,
+  },
+  {
+    company: "Stitch Fix",
+    title: "Referral program",
+    description: [
+      "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui",
+      "officia deserunt mollit anim id est laborum.",
     ],
     href: null,
     comingSoon: true,

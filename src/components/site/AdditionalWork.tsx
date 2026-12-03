@@ -4,7 +4,9 @@ import type { SmallProject } from "@/lib/home";
 import { rv, rvGroup } from "@/lib/motion";
 
 /* The Figma's own line breaks, from 1280px up — the width its columns are
-   drawn at. Narrower, the lines run on and wrap to the column. */
+   drawn at. Narrower, the lines run on and wrap to the column, with
+   `text-pretty` on the paragraph so a last word never sits alone on its
+   own line. */
 function Lines({ lines }: { lines: string[] }) {
   return lines.map((line, i) => (
     <span key={i} className="xl:block">
@@ -15,9 +17,13 @@ function Lines({ lines }: { lines: string[] }) {
 }
 
 /**
- * 02 Additional work · Figma 215:212485 — a compact index, deliberately
- * quieter than Recent work: a 236px intro, then (188px over) a 560px list
- * of company / title → / description lockups, 26px apart.
+ * 03 Additional work · Figma 215:212485 — a compact index, deliberately
+ * quieter than Recent work: an intro, then a 560px list of company /
+ * title → / description lockups, 26px apart. The list starts where the
+ * Figma puts it (236px + the gap in); the intro column is 288px rather
+ * than 236 so its copy sets in two lines, like the other sections' sub
+ * copy, instead of three short ones (on request, 2026-12-03). The gap
+ * gives back the 52px, so the list doesn't move.
  *
  * Motion: quiet, but meant to be seen — each row (the intro, then every
  * lockup) fades up 4px over 500ms once it's properly on screen; rows
@@ -35,13 +41,13 @@ export default function AdditionalWork({
     <div
       data-reveal-group
       style={rvGroup(110, { y: 4, ease: "quiet" })}
-      className="grid gap-8 md:grid-cols-[236px_minmax(0,560px)] md:gap-x-[clamp(2.5rem,13vw,188px)]"
+      className="grid gap-8 md:grid-cols-[288px_minmax(0,560px)] md:gap-x-[clamp(2.5rem,13vw_-_52px,136px)]"
     >
       <div data-reveal="view" className="rv-rise flex flex-col gap-2" style={ROW}>
         <h2 id="additional-work-title" className="phone-cap-trim text-[18px] font-bold leading-6 tracking-[-0.01em] text-ink-deep md:text-[20px] md:leading-[1.5]">
           Additional work
         </h2>
-        <p className="text-[14px] leading-[22px] text-ink-2">
+        <p className="text-[14px] leading-[22px] text-pretty text-ink-2">
           <Lines lines={intro} />
         </p>
       </div>
@@ -88,7 +94,7 @@ export default function AdditionalWork({
                   )}
                 </h3>
               </div>
-              <p className="max-w-[475px] text-[14px] leading-[22px] text-ink-2">
+              <p className="max-w-[475px] text-[14px] leading-[22px] text-pretty text-ink-2">
                 <Lines lines={item.description} />
               </p>
             </li>
