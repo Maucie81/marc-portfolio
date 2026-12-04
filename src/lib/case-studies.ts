@@ -45,7 +45,7 @@ export const caseStudies: CaseStudyLink[] = [
   },
   {
     slug: "headspace-retention-squad",
-    title: "Headspace retention squad experimentation",
+    title: "Headspace retention squad mobile experimentation",
     href: "/work/headspace-retention-squad",
     closing: ["headspace-umd", "yahoo-partner-portal"],
   },

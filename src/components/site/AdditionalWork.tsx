@@ -26,7 +26,7 @@ function Lines({ lines }: { lines: string[] }) {
  * copy, instead of three short ones (on request, 2026-12-03). The gap
  * gives back the 52px, so the list doesn't move.
  *
- * The list folds after "SOS meditation guide" (additionalWorkShown): a
+ * The list folds after "Data visualization at scale" (additionalWorkShown): a
  * "More ⌄" under the last row (AdditionalWorkMore, Figma 1183:101079)
  * opens the rest above it.
  *

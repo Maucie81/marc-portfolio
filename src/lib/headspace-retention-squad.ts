@@ -15,7 +15,7 @@
  * as on UMD.
  *
  * As on UMD, the cover sets `company` over `title`. The project is
- * "Retention squad experimentation" in sentence case, per direct request;
+ * "Retention squad mobile experimentation" in sentence case, per direct request;
  * the team itself ("the Retention Squad") keeps its capitals in the copy.
  */
 
@@ -25,12 +25,12 @@ const OVERVIEW = [
 ];
 
 export const meta = {
-  title: "Retention squad experimentation",
+  title: "Retention squad mobile experimentation",
   subtitle: "Over five months we placed three bets on why members stay.",
   company: "Headspace",
   years: "2021",
   // The outlined opening's title, one line each (uppercased by CSS).
-  heroLines: ["Retention", "squad experimentation"],
+  heroLines: ["Retention squad", "mobile experimentation"],
   // The cover's copy: the whole overview, in place of the subtitle.
   intro: OVERVIEW,
 };
