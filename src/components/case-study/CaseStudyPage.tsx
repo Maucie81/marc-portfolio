@@ -34,6 +34,10 @@ export type Meta = {
    * grid hero (CaseStudyHero), kept on purpose for later embellishment
    * work. The company name stays in the <h1> for screen readers only. */
   heroLines?: string[];
+  /** The outlined opening's copy when it runs longer than `subtitle` (the
+   * Retention Squad's two-paragraph overview, Figma 1186:161852): set in
+   * place of the subtitle, which stays the page's description. */
+  intro?: string[];
 };
 
 export type SidebarGroup = { label: string; items: string[] };
@@ -361,8 +365,9 @@ const COPY_COL_EXTRA = 30;
 /** Small orange section number ("01", "02", ...) beside a section's title.
  * Positioned against the title's first line only via an explicit
  * `titleLineHeight`, not the ancestor's full height, so a two-line title
- * doesn't pull the number down to the block's center. */
-function SectionNum({
+ * doesn't pull the number down to the block's center. Exported for the
+ * Retention Squad's chapter blocks. */
+export function SectionNum({
   number,
   titleLineHeight,
   reveal,
@@ -895,12 +900,16 @@ function OutlineHero({ meta }: { meta: Meta }) {
       <OutlineTitle meta={meta} className="mt-2 whitespace-nowrap" reveal={reveal("coverTitle")} />
       {/* 555px, not Figma's 695: the same measure as the grid hero's
           paragraph (Yahoo's live cover), per direct request. */}
-      <p
+      <div
         className={`mt-4 max-w-[555px] text-[18px] font-medium leading-[28px] text-ink-2 [font-family:var(--font-display)] ${copy.className}`}
         style={copy.style}
       >
-        {meta.subtitle}
-      </p>
+        {/* An intro's paragraphs run on with no space between, as in
+            Figma (1186:161852). */}
+        {(meta.intro ?? [meta.subtitle]).map((p) => (
+          <p key={p}>{p}</p>
+        ))}
+      </div>
       {/* 241px from the subtitle's top in Figma = 71px after its five
           lines; kept as a gap so a longer subtitle can't run into it. In
           the lockup's flow, so the lockup CoverBlock centers runs from the
@@ -933,12 +942,14 @@ function OutlineHeroMobileText({ meta }: { meta: Meta }) {
         </p>
         <OutlineTitle meta={meta} reveal={reveal("coverTitleStacked")} />
       </div>
-      <p
+      <div
         className={`text-[16px] font-medium leading-[26px] text-ink-2 [font-family:var(--font-display)] ${copy.className}`}
         style={copy.style}
       >
-        {meta.subtitle}
-      </p>
+        {(meta.intro ?? [meta.subtitle]).map((p) => (
+          <p key={p}>{p}</p>
+        ))}
+      </div>
     </div>
   );
 }
