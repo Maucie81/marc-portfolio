@@ -22,8 +22,8 @@ export const metadata: Metadata = {
 // Contact / Resume") is rendered by PersistentHeader in the root layout,
 // same as the three CaseStudyPage case studies — see CASE_STUDY_TITLES there.
 
-/** "Want to see more?" pair — Yahoo Partner Portal and Airbnb, via the
- * closing ring (case-studies.ts): this page's own two ring-neighbors. */
+/** "Want to see more?" pair — Headspace retention flow and Yahoo Partner
+ * Portal, set per page in case-studies.ts. */
 const CLOSING_LINKS = closingLinksFor("headspace-umd");
 
 /** Recorded prototype walkthrough, centered between the fixed chrome like

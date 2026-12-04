@@ -34,7 +34,12 @@ function findFfmpeg() {
 }
 export const FFMPEG = findFfmpeg();
 
-export async function createRecorder({ baseUrl, fps = 60, viewport = VIEWPORT, scale = viewport.dpr, port = 9350, seed = 7 }) {
+/**
+ * `pointer`: "mac" draws a Mac cursor that glides between targets; "touch"
+ * (phone prototypes) shows nothing until a tap or drag, then a fingertip
+ * disc where it lands.
+ */
+export async function createRecorder({ baseUrl, fps = 60, viewport = VIEWPORT, scale = viewport.dpr, port = 9350, seed = 7, pointer = "mac" }) {
   const W = viewport.width, H = viewport.height;
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), "walkthrough-recorder-profile-"));
   const chrome = spawn(CHROME, ["--headless=new", "--disable-gpu", "--no-sandbox", "--hide-scrollbars", "--disable-smooth-scrolling",
@@ -154,6 +159,7 @@ export async function createRecorder({ baseUrl, fps = 60, viewport = VIEWPORT, s
       await go();
       if (fresh) { await ev("sessionStorage.clear(), localStorage.clear(), true"); await go(); }
       await ev("document.fonts.ready.then(() => true)");
+      await ev(`__rec.setMode(${JSON.stringify(pointer)})`);
       await sleep(1500); // let JS chunks load and hydrate before stepping the clock
       const was = capturing; capturing = false;
       await frames(secs(warm));
@@ -170,6 +176,8 @@ export async function createRecorder({ baseUrl, fps = 60, viewport = VIEWPORT, s
     /** Glide the cursor to a target along a gently curved, eased path. */
     async move(target, { dur, curve = 0.08 } = {}) {
       const to = await locate(target);
+      // A finger doesn't travel on screen: it just lands.
+      if (pointer === "touch") { x = to.x; y = to.y; await frame({ moved: true }); return; }
       const fx = x, fy = y, dx = to.x - fx, dy = to.y - fy, dist = Math.hypot(dx, dy);
       if (dist < 0.5) { await frame(); return; }
       const d = dur ?? Math.min(1.1, 0.32 + dist / 1400);
@@ -186,10 +194,29 @@ export async function createRecorder({ baseUrl, fps = 60, viewport = VIEWPORT, s
       }
       x = to.x; y = to.y;
     },
-    async click({ hold = 0.08 } = {}) {
+    async click({ hold = pointer === "touch" ? 0.14 : 0.08 } = {}) {
+      if (pointer === "touch") await ev("__rec.touch(true)");
       await send("Input.dispatchMouseEvent", { type: "mousePressed", x, y, button: "left", clickCount: 1 });
       await frames(secs(hold));
       await send("Input.dispatchMouseEvent", { type: "mouseReleased", x, y, button: "left", clickCount: 1 });
+      if (pointer === "touch") await ev("__rec.touch(false)");
+      await frame();
+    },
+    /** Touch only: a finger drag that scrolls what's under it, the content
+     * tracking the finger. Positive dy scrolls down (the finger moves up). */
+    async drag(dy, { dur = 0.8 } = {}) {
+      await ev("__rec.touch(true)");
+      await frames(secs(0.1));
+      const n = secs(dur); let done = 0;
+      for (let i = 1; i <= n; i++) {
+        const u = i / n, e = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+        const want = Math.round(dy * e), step = want - done; done = want;
+        if (step) await send("Input.dispatchMouseEvent", { type: "mouseWheel", x, y, deltaX: 0, deltaY: step });
+        y -= step;
+        await frame({ moved: true });
+      }
+      await frames(secs(0.06));
+      await ev("__rec.touch(false)");
       await frame();
     },
     /** Keep filming until a page condition holds (e.g. a route change landed), up to `max` seconds of video. */

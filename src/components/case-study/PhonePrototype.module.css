@@ -1,0 +1,91 @@
+/* PhonePrototype: PhoneScreen's three-slide carousel, on the prototype's own timing: each
+   slide holds 2s, then pushes left over 0.4s (Figma's after-delay links
+   between the three "Are you sure?" frames, eased in, out, in). The track
+   carries a copy of slide one at the end so the loop wraps without a jump.
+   7.2s per cycle. */
+
+.track {
+  animation: phone-carousel 7.2s infinite;
+}
+
+@keyframes phone-carousel {
+  0%,
+  27.778% {
+    transform: translateX(0);
+    animation-timing-function: cubic-bezier(0.42, 0, 1, 1);
+  }
+  33.333%,
+  61.111% {
+    transform: translateX(-25%);
+    animation-timing-function: cubic-bezier(0, 0, 0.58, 1);
+  }
+  66.667%,
+  94.444% {
+    transform: translateX(-50%);
+    animation-timing-function: cubic-bezier(0.42, 0, 1, 1);
+  }
+  100% {
+    transform: translateX(-75%);
+  }
+}
+
+/* The page dots don't travel with the slide: each slide's dots fade in
+   over slide one's as its slide arrives. */
+.dots1 {
+  animation: phone-dots-1 7.2s infinite;
+}
+
+.dots2 {
+  animation: phone-dots-2 7.2s infinite;
+}
+
+@keyframes phone-dots-1 {
+  0%,
+  27.778% {
+    opacity: 0;
+  }
+  33.333%,
+  61.111% {
+    opacity: 1;
+  }
+  66.667%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes phone-dots-2 {
+  0%,
+  61.111% {
+    opacity: 0;
+  }
+  66.667%,
+  94.444% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* A screen taller than the phone scrolls, like the real thing: no bar. */
+.scroller {
+  scrollbar-width: none;
+}
+
+.scroller::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track,
+  .dots1,
+  .dots2 {
+    animation: none;
+  }
+
+  .dots1,
+  .dots2 {
+    opacity: 0;
+  }
+}

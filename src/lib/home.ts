@@ -149,6 +149,17 @@ export const additionalWork: SmallProject[] = [
     careerLabel: "Unified main door",
   },
   {
+    company: "Headspace",
+    title: "Retention flow",
+    description: [
+      "A cancellation flow that meets subscribers at the reason they're",
+      "leaving: a 10% offer for price, a reminder of value for everyone",
+      "else, and a respectful goodbye. Shipped in about five weeks.",
+    ],
+    href: "/work/headspace-retention-flow",
+    careerLabel: "Retention flow",
+  },
+  {
     company: "Yahoo",
     title: "Data visualization at scale",
     description: [

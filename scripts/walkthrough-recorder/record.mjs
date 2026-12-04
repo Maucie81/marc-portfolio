@@ -52,7 +52,7 @@ if (names.length > 1) {
 const name = names[0];
 const fps = preview ? 12 : 60;
 const r = await createRecorder({
-  baseUrl: cfg.baseUrl, fps, viewport: cfg.viewport, scale: preview ? 1 : undefined,
+  baseUrl: cfg.baseUrl, fps, viewport: cfg.viewport, scale: preview ? 1 : undefined, pointer: cfg.pointer,
   port: 9400 + Object.keys(cfg.clips).indexOf(name) * 3 + (preview ? 1 : 0),
 });
 r.stretch = cfg.STRETCH?.[name] ?? 1;

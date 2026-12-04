@@ -31,17 +31,23 @@ export const caseStudies: CaseStudyLink[] = [
     slug: "headspace-admin-portal",
     title: "Headspace admin portal research & proposal",
     href: "/work/headspace-admin-portal",
-    // Not offered by any other case study's own closing (only Yahoo,
-    // Airbnb, and UMD point to each other, per this same table) — reachable
-    // from the homepage, otherwise an orphan the way UMD used to be. Set
-    // this way per direct request; flagging in case that was incidental.
-    closing: ["airbnb-hotels", "yahoo-partner-portal"],
+    // Not offered by any other case study's own closing — reachable from
+    // the homepage, otherwise an orphan the way UMD used to be. Set this
+    // way per direct request; flagging in case that was incidental. Offers
+    // the retention flow, the other Headspace studies' shared link.
+    closing: ["headspace-retention-flow", "yahoo-partner-portal"],
   },
   {
     slug: "headspace-umd",
     title: "Headspace unified main door",
     href: "/work/headspace-umd",
-    closing: ["yahoo-partner-portal", "airbnb-hotels"],
+    closing: ["headspace-retention-flow", "yahoo-partner-portal"],
+  },
+  {
+    slug: "headspace-retention-flow",
+    title: "Headspace retention flow",
+    href: "/work/headspace-retention-flow",
+    closing: ["headspace-umd", "yahoo-partner-portal"],
   },
   {
     slug: "harrisons-app",

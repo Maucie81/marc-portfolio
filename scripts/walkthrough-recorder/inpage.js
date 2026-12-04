@@ -118,7 +118,33 @@
     }
     return "arrow";
   }
+  // ── Touch indicator (phone prototypes) ────────────────────────────────────
+  // A finger isn't seen until it lands: a soft grey disc appears on touch,
+  // follows a drag, and fades out on release, like iOS's "show touches".
+  const TOUCH = 42;
+  let mode = "mac", downAt = -1, upAt = -1, touchEl = null;
+  function ensureTouch() {
+    if (touchEl && touchEl.isConnected) return touchEl;
+    touchEl = document.createElement("div");
+    touchEl.setAttribute("data-rec-cursor", "");
+    touchEl.style.cssText = `position:fixed;left:0;top:0;width:${TOUCH}px;height:${TOUCH}px;border-radius:50%;z-index:2147483647;pointer-events:none;opacity:0;background:rgba(60,60,67,.3);box-shadow:0 0 0 1.5px rgba(255,255,255,.9),0 1px 6px rgba(0,0,0,.28);will-change:transform,opacity;`;
+    document.documentElement.appendChild(touchEl);
+    return touchEl;
+  }
+  function drawTouch() {
+    const el = ensureTouch();
+    let o = 0, s = 1;
+    if (downAt >= 0) {
+      const a = Math.min(1, (vt - downAt) / 100);
+      o = a; s = 1.25 - 0.25 * (1 - Math.pow(1 - a, 3));
+      if (upAt >= downAt) { const b = Math.min(1, (vt - upAt) / 240); o *= 1 - b; s *= 1 + 0.15 * b; }
+    }
+    el.style.opacity = String(o);
+    el.style.transform = `translate(${cx - TOUCH / 2}px, ${cy - TOUCH / 2}px) scale(${s})`;
+  }
+
   function drawCursor() {
+    if (mode === "touch") return drawTouch();
     const el = ensureCursor();
     if (hidden) { el.style.display = "none"; return; }
     el.style.display = "block";
@@ -134,6 +160,8 @@
     setCursor(x, y) { cx = x; cy = y; hidden = false; },
     hideCursor() { hidden = true; },
     drawCursor,
+    setMode(m) { mode = m; },
+    touch(down) { if (down) { downAt = vt; upAt = -1; } else upAt = vt; },
     paint: () => new Promise((res) => realRAF(() => realRAF(res))),
   };
 })();
