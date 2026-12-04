@@ -150,7 +150,7 @@ export const additionalWork: SmallProject[] = [
   },
   {
     company: "Headspace",
-    title: "Retention Squad",
+    title: "Retention squad experimentation",
     // From the case study's overview (Retention Squad draft PDF).
     description: [
       "Three bets on why members stay: catching people at the moment they",
@@ -158,7 +158,7 @@ export const additionalWork: SmallProject[] = [
       "whether community could keep people practicing. Two shipped.",
     ],
     href: "/work/headspace-retention-squad",
-    careerLabel: "Retention Squad",
+    careerLabel: "Retention squad experimentation",
   },
   {
     company: "Yahoo",

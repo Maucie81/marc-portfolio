@@ -14,8 +14,9 @@
  * chapter is. Comma lists in the particulars are split one item per line,
  * as on UMD.
  *
- * As on UMD, the cover sets `company` over `title`; "Retention Squad" is
- * the team's name, so it keeps its capitals.
+ * As on UMD, the cover sets `company` over `title`. The project is
+ * "Retention squad experimentation" in sentence case, per direct request;
+ * the team itself ("the Retention Squad") keeps its capitals in the copy.
  */
 
 const OVERVIEW = [
@@ -24,12 +25,12 @@ const OVERVIEW = [
 ];
 
 export const meta = {
-  title: "Retention Squad",
+  title: "Retention squad experimentation",
   subtitle: "Over five months we placed three bets on why members stay.",
   company: "Headspace",
   years: "2021",
   // The outlined opening's title, one line each (uppercased by CSS).
-  heroLines: ["Retention", "Squad"],
+  heroLines: ["Retention", "squad experimentation"],
   // The cover's copy: the whole overview, in place of the subtitle.
   intro: OVERVIEW,
 };
