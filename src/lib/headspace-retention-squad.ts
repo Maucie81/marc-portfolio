@@ -31,6 +31,8 @@ export const meta = {
   years: "2021",
   // The outlined opening's title, one line each (uppercased by CSS).
   heroLines: ["Retention squad", "mobile experimentation"],
+  // Phones: small enough that "experimentation" fits the column.
+  heroFitMobile: 0.12,
   // The cover's copy: the whole overview, in place of the subtitle.
   intro: OVERVIEW,
 };

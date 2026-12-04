@@ -1383,9 +1383,10 @@ html[data-hero="6"] .hero-edition[data-edition="6"] {
   .cs-outline-title {
     /* 44/50 from 375px up; narrower than that (1st-gen iPhone SE, 320px)
        "ONBOARDING" ran ~14px past the screen edge, so the pair shrinks with
-       the 24px-gutter column there. */
-    font-size: min(2.75rem, (100vw - 48px) * 0.135);
-    line-height: min(3.125rem, (100vw - 48px) * 0.1534);
+       the 24px-gutter column there. A cover whose longest word is wider
+       than that sets its own factor (--title-fit, from Meta.heroFitMobile). */
+    font-size: min(2.75rem, (100vw - 48px) * var(--title-fit, 0.135));
+    line-height: min(3.125rem, (100vw - 48px) * var(--title-fit, 0.135) * 1.1363);
     letter-spacing: -0.02em;
     --outline: 0px;
   }

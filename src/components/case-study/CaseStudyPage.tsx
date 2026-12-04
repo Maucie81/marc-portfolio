@@ -38,6 +38,10 @@ export type Meta = {
    * Retention Squad's two-paragraph overview, Figma 1186:161852): set in
    * place of the subtitle, which stays the page's description. */
   intro?: string[];
+  /** Phones: the stacked title's size as a share of the column (100vw −
+   * 48px), for a title whose longest word won't fit at the default 0.135
+   * ("experimentation" needs 0.12). See .cs-outline-title. */
+  heroFitMobile?: number;
 };
 
 export type SidebarGroup = { label: string; items: string[] };
@@ -854,7 +858,10 @@ function OutlineTitle({ meta, className = "", reveal }: { meta: Meta; className?
     </Fragment>
   ));
   return (
-    <h1 className={`cs-outline-title relative ${className} ${reveal?.className ?? ""}`} style={reveal?.style}>
+    <h1
+      className={`cs-outline-title relative ${className} ${reveal?.className ?? ""}`}
+      style={{ ...reveal?.style, ...(meta.heroFitMobile ? { ["--title-fit" as string]: meta.heroFitMobile } : {}) }}
+    >
       <span aria-hidden className="cs-outline-title-stroke absolute inset-0">
         {lines}
       </span>
@@ -901,11 +908,11 @@ function OutlineHero({ meta }: { meta: Meta }) {
       {/* 555px, not Figma's 695: the same measure as the grid hero's
           paragraph (Yahoo's live cover), per direct request. */}
       <div
-        className={`mt-4 max-w-[555px] text-[18px] font-medium leading-[28px] text-ink-2 [font-family:var(--font-display)] ${copy.className}`}
+        className={`mt-4 flex max-w-[555px] flex-col gap-4 text-[18px] font-medium leading-[28px] text-ink-2 [font-family:var(--font-display)] ${copy.className}`}
         style={copy.style}
       >
-        {/* An intro's paragraphs run on with no space between, as in
-            Figma (1186:161852). */}
+        {/* An intro's paragraphs are 16px apart (Figma 1186:161852 runs
+            them together; spaced out per direct request). */}
         {(meta.intro ?? [meta.subtitle]).map((p) => (
           <p key={p}>{p}</p>
         ))}
@@ -943,7 +950,7 @@ function OutlineHeroMobileText({ meta }: { meta: Meta }) {
         <OutlineTitle meta={meta} reveal={reveal("coverTitleStacked")} />
       </div>
       <div
-        className={`text-[16px] font-medium leading-[26px] text-ink-2 [font-family:var(--font-display)] ${copy.className}`}
+        className={`flex flex-col gap-4 text-[16px] font-medium leading-[26px] text-ink-2 [font-family:var(--font-display)] ${copy.className}`}
         style={copy.style}
       >
         {(meta.intro ?? [meta.subtitle]).map((p) => (
