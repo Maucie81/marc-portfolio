@@ -51,9 +51,14 @@ export type Point = { lead?: string; text: string };
 /** One heading and what's under it: paragraphs, points, or both. */
 export type Part = { heading: string; body?: string[]; points?: Point[] };
 
-/** What sits beside a stack: the retention flow's walkthrough video in its
- * phone, or an empty media box until the visual exists. */
-export type Visual = "walkthrough" | "placeholder";
+/** A prototype walkthrough from scripts/walkthrough-recorder: the video
+ * (walkthrough.webm) and its first frame (walkthrough-poster.webp) in `dir`,
+ * and what it shows, for screen readers. */
+export type Walkthrough = { dir: string; label: string };
+
+/** What sits beside a stack: a walkthrough video in its phone, or an empty
+ * media box until the visual exists. */
+export type Visual = Walkthrough | "placeholder";
 
 /** A copy stack on the track: one or more parts, and maybe a visual. */
 export type Stack = { parts: Part[]; visual?: Visual };
@@ -128,7 +133,11 @@ export const chapters: Chapter[] = [
             ],
           },
         ],
-        visual: "walkthrough",
+        visual: {
+          dir: "/headspace/retention-flow",
+          label:
+            "Headspace retention flow prototype walkthrough: choosing why you're cancelling, the 10% offer, Are you sure?, the goodbye screen, then going back to keep the subscription and unlock the offer",
+        },
       },
       {
         parts: [
@@ -223,7 +232,11 @@ export const chapters: Chapter[] = [
             ],
           },
         ],
-        visual: "placeholder",
+        visual: {
+          dir: "/headspace/monthly-to-annual",
+          label:
+            "Headspace monthly to annual prototype walkthrough of three experiments: switching to annual from Settings and Subscription details; a Switch to annual card at the bottom of Today; and the annual membership card on Today with its upsell. Each ends on the confirmation, and the Today tab moves on to the next experiment",
+        },
       },
     ],
   },

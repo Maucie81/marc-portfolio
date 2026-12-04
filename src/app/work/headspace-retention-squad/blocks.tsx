@@ -5,7 +5,7 @@ import PhoneFrame, { PHONE_ASPECT } from "@/components/case-study/PhoneFrame";
 import { PlainMedia } from "@/components/case-study/CaseStudyPage";
 import { useReading } from "@/components/case-study/ReadingMotion";
 import ArrowIcon from "@/components/site/ArrowIcon";
-import type { Chapter, Part, Stack } from "@/lib/headspace-retention-squad";
+import type { Chapter, Part, Stack, Walkthrough as WalkthroughVideo } from "@/lib/headspace-retention-squad";
 
 /*
  * The Retention Squad's chapter blocks, built from the same parts and type
@@ -22,8 +22,6 @@ import type { Chapter, Part, Stack } from "@/lib/headspace-retention-squad";
 const PHONE_W = `calc(609px * ${PHONE_ASPECT} * var(--cs-media-scale, 1))`;
 /** The shared media box (PlainMedia's 1440:1024) at the 609px row. */
 const BOX_W = "calc(857px * var(--cs-media-scale, 1))";
-
-const DIR = "/headspace/retention-flow";
 
 /** The cover's metadata column: label with its arrow, values under it. */
 function Particulars({ groups }: { groups: Chapter["particulars"] }) {
@@ -134,22 +132,19 @@ function PartCopy({ part }: { part: Part }) {
   );
 }
 
-/** The retention flow's prototype, tapped through by the walkthrough
- * recorder (scripts/walkthrough-recorder/projects/headspace-retention-flow.mjs)
- * and playing on a loop in a current iPhone. Until the video arrives, its
- * first frame stands in. Phones: centered at a phone-like width. */
-function Walkthrough() {
+/** A prototype, tapped through by the walkthrough recorder
+ * (scripts/walkthrough-recorder/projects/headspace-*.mjs) and playing on a
+ * loop in a current iPhone. The video carries the status bar, so the frame
+ * adds only the island. Until the video arrives, its first frame stands in.
+ * Phones: centered at a phone-like width. */
+function Walkthrough({ video }: { video: WalkthroughVideo }) {
   const { reveal } = useReading();
   return (
     <div className="mx-auto w-full max-w-[22rem] sideways:max-w-none">
-      <PhoneFrame reveal={{ ...reveal("visual"), "data-reveal": "view" }} className="w-full">
+      <PhoneFrame statusBar="island" reveal={{ ...reveal("visual"), "data-reveal": "view" }} className="w-full">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={`${DIR}/walkthrough-poster.webp`} alt="" aria-hidden className="absolute inset-0 size-full" />
-        <LazyVideo
-          src={`${DIR}/walkthrough.webm`}
-          label="Headspace retention flow prototype walkthrough: from the Today tab to cancelling, the 10% offer, Are you sure?, the goodbye screen, and accepting the offer"
-          className="absolute inset-0 size-full object-cover"
-        />
+        <img src={`${video.dir}/walkthrough-poster.webp`} alt="" aria-hidden className="absolute inset-0 size-full" />
+        <LazyVideo src={`${video.dir}/walkthrough.webm`} label={video.label} className="absolute inset-0 size-full object-cover" />
       </PhoneFrame>
     </div>
   );
@@ -160,7 +155,8 @@ function Walkthrough() {
  * media box until that visual exists. */
 export function StackBlock({ stack }: { stack: Stack }) {
   const { reveal, group } = useReading();
-  const mediaWidth = stack.visual === "walkthrough" ? PHONE_W : BOX_W;
+  const walkthrough = typeof stack.visual === "object" ? stack.visual : null;
+  const mediaWidth = walkthrough ? PHONE_W : BOX_W;
   return (
     <div
       className={`cs-block sideways:pl-[calc(3rem*var(--cs-scale,1))] ${
@@ -180,8 +176,8 @@ export function StackBlock({ stack }: { stack: Stack }) {
       </div>
       {stack.visual ? (
         <div {...group} className="mt-10 w-full sideways:mt-0 sideways:w-[var(--cs-media-w)] sideways:shrink-0">
-          {stack.visual === "walkthrough" ? (
-            <Walkthrough />
+          {walkthrough ? (
+            <Walkthrough video={walkthrough} />
           ) : (
             <PlainMedia image={{ alt: "" }} reveal={reveal("visual", { trigger: true })} />
           )}

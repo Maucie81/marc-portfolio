@@ -86,8 +86,11 @@ const METAL = "linear-gradient(145deg, #77777c 0%, #3a3a3d 35%, #58585c 65%, #2a
 
 /** Dynamic Island status bar, drawn in the device's own 393 × 54pt status
  * bar space: the island at 11pt from the top, the time centered in the
- * left "ear" and signal, wifi and battery centered in the right one. */
-function StatusBar({ tone }: { tone: string }) {
+ * left "ear" and signal, wifi and battery centered in the right one.
+ * Either part can be left out: a filmed prototype draws its own glyphs,
+ * in each screen's color (PhonePrototype), and the frame around the video
+ * adds only the island. */
+export function StatusBar({ tone = "#000", island = true, glyphs = true }: { tone?: string; island?: boolean; glyphs?: boolean }) {
   return (
     <svg
       aria-hidden
@@ -95,7 +98,15 @@ function StatusBar({ tone }: { tone: string }) {
       className="pointer-events-none absolute inset-x-0 top-0 w-full"
       fill={tone}
     >
-      <rect x={133.5} y={11} width={126} height={37} rx={18.5} fill="#000" />
+      {island ? <rect x={133.5} y={11} width={126} height={37} rx={18.5} fill="#000" /> : null}
+      {glyphs ? <StatusGlyphs tone={tone} /> : null}
+    </svg>
+  );
+}
+
+function StatusGlyphs({ tone }: { tone: string }) {
+  return (
+    <>
       <text
         x={66.5}
         y={36.45}
@@ -126,7 +137,7 @@ function StatusBar({ tone }: { tone: string }) {
       <rect x={334.9} y={25.35} width={23.6} height={10.3} rx={3.3} fill="none" stroke={tone} strokeOpacity={0.35} />
       <rect x={336.4} y={26.85} width={20.6} height={7.3} rx={1.9} />
       <rect x={360} y={28.6} width={1.6} height={3.8} rx={0.8} fillOpacity={0.4} />
-    </svg>
+    </>
   );
 }
 
@@ -139,8 +150,9 @@ export default function PhoneFrame({
 }: {
   /** What's on the screen, filling it. */
   children: ReactNode;
-  /** Draw the status bar (time, signal, island…) over the screen. */
-  statusBar?: boolean;
+  /** Draw the status bar (time, signal, island…) over the screen, or just
+   * the island, over a recording that carries its own glyphs. */
+  statusBar?: boolean | "island";
   /** Status bar glyph color. */
   statusBarTone?: string;
   className?: string;
@@ -193,7 +205,7 @@ export default function PhoneFrame({
         style={{ inset: pt(BEZEL), borderRadius: radius, clipPath: `inset(0 round ${radius})` }}
       >
         {children}
-        {statusBar ? <StatusBar tone={statusBarTone} /> : null}
+        {statusBar ? <StatusBar tone={statusBarTone} glyphs={statusBar !== "island"} /> : null}
       </div>
     </div>
   );
