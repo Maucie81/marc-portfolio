@@ -34,19 +34,19 @@ export const caseStudies: CaseStudyLink[] = [
     // Not offered by any other case study's own closing — reachable from
     // the homepage, otherwise an orphan the way UMD used to be. Set this
     // way per direct request; flagging in case that was incidental. Offers
-    // the retention flow, the other Headspace studies' shared link.
-    closing: ["headspace-retention-flow", "yahoo-partner-portal"],
+    // the Retention Squad, the other Headspace studies' shared link.
+    closing: ["headspace-retention-squad", "yahoo-partner-portal"],
   },
   {
     slug: "headspace-umd",
     title: "Headspace unified main door",
     href: "/work/headspace-umd",
-    closing: ["headspace-retention-flow", "yahoo-partner-portal"],
+    closing: ["headspace-retention-squad", "yahoo-partner-portal"],
   },
   {
-    slug: "headspace-retention-flow",
-    title: "Headspace retention flow",
-    href: "/work/headspace-retention-flow",
+    slug: "headspace-retention-squad",
+    title: "Headspace Retention Squad",
+    href: "/work/headspace-retention-squad",
     closing: ["headspace-umd", "yahoo-partner-portal"],
   },
   {

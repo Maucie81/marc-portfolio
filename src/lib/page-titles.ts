@@ -7,7 +7,7 @@ export const CASE_STUDY_TITLES: Record<string, string> = {
   "/work/airbnb-hotels": "Airbnb account creation & onboarding",
   "/work/headspace-admin-portal": "Headspace admin portal research & proposal",
   "/work/headspace-umd": "Headspace unified main door",
-  "/work/headspace-retention-flow": "Headspace retention flow",
+  "/work/headspace-retention-squad": "Headspace Retention Squad",
   // "Personal" (its company field everywhere else) isn't a brand name, so
   // it's dropped here rather than concatenated the way the others are —
   // "Personal Harrison's app" doesn't read as one phrase the way "Airbnb

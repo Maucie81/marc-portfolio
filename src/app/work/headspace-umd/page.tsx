@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 // Contact / Resume") is rendered by PersistentHeader in the root layout,
 // same as the three CaseStudyPage case studies — see CASE_STUDY_TITLES there.
 
-/** "Want to see more?" pair — Headspace retention flow and Yahoo Partner
+/** "Want to see more?" pair — Headspace Retention Squad and Yahoo Partner
  * Portal, set per page in case-studies.ts. */
 const CLOSING_LINKS = closingLinksFor("headspace-umd");
 

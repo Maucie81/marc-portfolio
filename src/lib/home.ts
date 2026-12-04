@@ -150,14 +150,15 @@ export const additionalWork: SmallProject[] = [
   },
   {
     company: "Headspace",
-    title: "Retention flow",
+    title: "Retention Squad",
+    // From the case study's overview (Retention Squad draft PDF).
     description: [
-      "A cancellation flow that meets subscribers at the reason they're",
-      "leaving: a 10% offer for price, a reminder of value for everyone",
-      "else, and a respectful goodbye. Shipped in about five weeks.",
+      "Three bets on why members stay: catching people at the moment they",
+      "cancel, moving monthly members onto annual plans, and exploring",
+      "whether community could keep people practicing. Two shipped.",
     ],
-    href: "/work/headspace-retention-flow",
-    careerLabel: "Retention flow",
+    href: "/work/headspace-retention-squad",
+    careerLabel: "Retention Squad",
   },
   {
     company: "Yahoo",

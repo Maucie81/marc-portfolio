@@ -28,6 +28,17 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return [{ source: "/resume", destination: "/Marc-Favro-Resume.pdf" }];
   },
+  // The retention flow became the first chapter of the Retention Squad
+  // case study (2026-12-04); its old address was live, so it forwards.
+  async redirects() {
+    return [
+      {
+        source: "/work/headspace-retention-flow",
+        destination: "/work/headspace-retention-squad",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

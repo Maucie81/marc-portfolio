@@ -1,33 +1,12 @@
 import type { Hotspot, Prototype, Transition } from "@/components/case-study/PhonePrototype";
 
 /**
- * Headspace retention flow — case-study content.
- *
- * Built on Headspace Unified Main Door's template (headspace-umd.ts): cover
- * lockup + metadata, a single Context stack, then the prototype walkthrough,
- * then the closing. Copy is trimmed from "Headspace Retention Flow - case study
- * draft.pdf"; no internal Headspace figures beyond that draft. Screens are
- * from the Figma file "Moonshot Team Butter: Retention Flow", Prototype
- * page — the final iOS experiment prototype, exported at 2×.
- *
- * As on UMD, the cover sets `company` over a lowercase `title` so the two
- * lines read as one phrase, "Headspace retention flow".
+ * Headspace retention flow — the prototype behind the walkthrough video in
+ * chapter 01 of the Retention Squad case study (headspace-retention-squad.ts
+ * holds the page's copy). Screens are from the Figma file "Moonshot Team
+ * Butter: Retention Flow", Prototype page — the final iOS experiment
+ * prototype, exported at 2×.
  */
-
-export const meta = {
-  title: "retention flow",
-  subtitle:
-    "Redesigning cancellation to meet people at the reason they're leaving, and give more of them a reason to stay.",
-  company: "Headspace",
-  years: "2021",
-  // The outlined opening's title, one line each (uppercased by CSS).
-  heroLines: ["Retention", "Flow"],
-};
-
-export const context = [
-  "In early 2021, growth in Headspace's paying consumer base had stalled. Leadership responded with Project Moonshot: three small, cross-functional teams, each given one metric and a hard deadline. My team's lever was churn. Support data showed why people were leaving: they didn't know the subscription would renew, it cost too much, or they weren't using it enough. And “too expensive” usually meant too expensive for how little they were getting out of it.",
-  "I led the design of a new cancellation flow for iOS, Android and web that meets people at the reason they're leaving: a 10% offer for anyone who says it costs too much, a reminder of what everyone else would be giving up, and a clear, respectful goodbye for those who still want to go.",
-];
 
 const DIR = "/headspace/retention-flow";
 const YELLOW = "#ffce00";
@@ -167,35 +146,4 @@ export const prototype: Prototype = {
       hotspots: [back("are-you-sure", DISSOLVE_OUT(0.3), 36)],
     },
   },
-};
-
-export const sidebar = {
-  groups: [
-    {
-      label: "Role",
-      items: ["Lead product designer, cancellation and retention experience across iOS, Android, and web"],
-    },
-    {
-      label: "Timeline",
-      items: ["Q1 2021"],
-    },
-    {
-      label: "Audience",
-      items: ["Consumer subscribers who decide to cancel"],
-    },
-    {
-      label: "Areas of influence",
-      items: [
-        "Flow and interaction design across three platforms",
-        "Cancel-reason branching and discount offer",
-        "Lottie animation moments",
-        "A/B experiment variants",
-        "Engineering handoff and QA",
-      ],
-    },
-  ],
-  highlights: [
-    "Shipped in about five weeks inside a company-wide speed initiative",
-    "One-week iOS test: ~10.6% directional lift in retention over control; rolled out worldwide",
-  ],
 };
